@@ -1,376 +1,269 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>toro bravo</title>
-    <meta name="keywords" content="filmmaker, vfx artist, postproduccion, 3d artist, barcelona, toro bravo, atomico, film director, portfolio, multiformato, video experimental">    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>toro bravo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="keywords" content="filmmaker, vfx artist, postproduccion, 3d artist, barcelona, toro bravo, atomico, film director, portfolio, multiformato, video experimental">
+<meta name="description" content="Toro Bravo, director & postproduction / vfx / 3d artist, Barcelona. ½ of Atómico!">
+<link rel="icon" href="assets/Ten-Gallon-Hat-icon.png">
+<link rel="preload" href="assets/baby.glb" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;
+    font:12px/1.4 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  #vp{position:fixed;inset:26px 0 0 0}
+  #vp canvas{display:block;width:100%;height:100%;touch-action:none}
+  #loading{position:absolute;inset:0;display:grid;place-items:center;color:#999;pointer-events:none}
 
-    <link rel="icon" href="assets/Ten-Gallon-Hat-icon.png">
-    <style>
-        body {
-            background-color: #0D47A1;
-            color: white;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 13px;
-            margin-top: 0;
-            margin-left: 1rem; 
-            margin-right: 1rem; 
-            overflow: hidden;
-        }
-
-        a, h1 {
-            color: yellow;
-            margin-top: 0; 
-        }
-
-        .two-column-layout {
-            display: flex; 
-            justify-content: space-between; 
-        }
-
-        .about-column h2,
-        .about-column {
-            flex: 1; 
-            min-width: 50%; 
-            margin-top: 0;
-            margin-bottom: 0;     
-            padding-bottom: 0;    
-        }
-
-          
-    
-        .about-column-mobile, .about-text-mobile {
-            display: none; 
-        }
-
-       
-        .about-column-desktop {
-            display: block; 
-        }
-
-        
-
-        .right-column {
-            flex: 1; 
-            padding-left: 20px; 
-            text-align: right; 
-        }
-
-        .right-column h2,
-        .right-column ul {
-            margin-left: auto; 
-            max-width: fit-content; 
-            margin-top: 0;
-            margin-bottom: 0;
-            padding: 0;
-        }
-          
-        .right-column p {
-            margin-left: auto; 
-            max-width: fit-content; 
-            padding-top: 2px; 
-        }
-
-        .right-column ul {
-            list-style: none; 
-            padding-left: 0; 
-        }
-
-        .right-column li {
-            text-align: right; 
-        }
-        
-        #fullscreen-video {
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            z-index: -999; 
-            display: none; 
-            pointer-events: none; 
-            background-color: #0D47A1; 
-            object-fit: cover; 
-         }
-
-        #texto-marquee {
-    margin: 0;
-    padding: 0;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%; 
-    z-index: 1000; 
-    line-height: 1.5; 
-
-}
-        @media (max-width: 750px) {
-            
-            body {
-                font-size: 14px;
-                overflow: auto;
-            }
-
-            .two-column-layout {
-                flex-direction: column; 
-            }
-
-            .about-column {
-                min-width: 100%; 
-            }
-
-            
-            .about-column-desktop {
-                display: none; 
-            }
-            
-            .about-column-mobile, .about-text-mobile {
-                display: block; 
-            }
-
-           
-            .about-column-mobile {
-                font-size: 8px !important; 
-                margin: 0;
-                padding: 0;
-                overflow-x: auto; 
-                width: 100%;
-                box-sizing: border-box;
-            }
-            
-         
-            .about-text-mobile p {
-                font-size: 13px;
-                margin-top: 5px; 
-            }
-
-            .right-column {
-                padding-left: 0; 
-                text-align: left; 
-                margin-top: 20px;
-            }
-
-           
-            .right-column h2,
-            .right-column ul,
-            .right-column p {
-              margin-left: 0; 
-              max-width: 100%; 
-              text-align: left; 
-            }
-
-            .right-column li {
-                text-align: left; 
-            }
-            
-            #secret-link-container {
-                padding-top: 50px !important; 
-                text-align: center;
-            }
-
-        }
-        
-    </style>    
-    
+  header{position:fixed;top:0;left:0;right:0;height:26px;background:#fff;border-bottom:1px solid #000;
+         display:flex;align-items:center;gap:2px;padding:0 6px;z-index:10;user-select:none}
+  .brand{font-weight:600;padding:0 8px 0 4px;white-space:nowrap}
+  .brand img{width:14px;height:14px;vertical-align:-3px;margin-right:6px;image-rendering:pixelated}
+  .m{position:relative}
+  .m > button, .m > a{all:unset;cursor:pointer;display:block;padding:3px 8px;border-radius:4px;white-space:nowrap}
+  .m > button:hover, .m > a:hover, .m.open > button{background:#000;color:#fff}
+  .tag{margin-left:auto;color:#777;padding-right:6px;white-space:nowrap}
+  .tag a{color:#000}
+  .dd{display:none;position:absolute;top:24px;left:0;min-width:210px;background:#fff;
+      border:1px solid #000;border-radius:6px;padding:4px}
+  .m.open .dd{display:block}
+  .dd a{display:flex;justify-content:space-between;gap:24px;padding:3px 8px;border-radius:3px;white-space:nowrap}
+  .dd a:hover{background:#000;color:#fff}
+  .dd .k{color:#888}
+  .dd a:hover .k{color:#ffffffb0}
+  .dd hr{border:0;border-top:1px solid #ddd;margin:4px 2px}
+  .dd p{margin:4px 8px;max-width:300px;white-space:normal}
+  .dd .ttl{color:#888;padding:2px 8px 4px;font-size:11px}
+  #secret{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:50;display:none;background:#000;cursor:pointer}
+  @media (max-width:640px){ .tag{display:none} .dd{position:fixed;left:6px;right:6px;top:28px;min-width:0} }
+</style>
 </head>
 <body>
-
-    <img src="https://cloud.umami.is/p/shm3B2D0T" style="display:none" width="1" height="1" />
-    
-    <h1>
-        TORO BRAVO
-        <br>
-        <i style="color:gray">director & postproduction / vfx / 3d artist [½ of <a href="https://www.instagram.com/_.atomico" target="_blank">@_.atomico</a>]</i>
-    </h1>
-
-    <div class="two-column-layout">
-        
-        <div class="about-column">
-            <h2>about</h2>
-            
-            <pre class="about-column-desktop" style="font-family: 'Times New Roman', Times, serif; font-size: 13px; line-height: 1;">
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣤⣶⣶⣦⣤⡀⠀⠀⠀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⠛⠛⠛⠋⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣿⣿⡿⠿⠿⠟⠿⠿⠿⠛⠛⠛⠛⠛⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣄⣀⣀⣀⣀⣤⣤⣤⣶⣖⣒⣻⣿⣭⣭⣭⣭⣭⣭⣍⣛⡓⠶⢤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠓⠒⠛⠛⠉⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⠈⠉⠉⠲⣌⡳⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀     ⠈⣷⢸⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀    ⠀⡟⢸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⠖⠋⠉⠉⠉⠙⠒⠶⠤⢤⣤⣤⣀⣤⣤⣴⡾⢁⡾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢈⣡⣤⣼⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⣦⡀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⡀⠀⠀⠀⠀⢘⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣧⡀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠀⠀⠀⠀⠙⣷⡀⢀⣱⣀⣹⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣤⣿⣷⣤⣄⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠿⢿⡿⠿⠿⠿⣿⣷⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⢹⡀⠀⣤  ⠀ ⠉⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣿⣿⣶⣼⣧⡀⠀  ⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⡀⠀⠀⠀⠀⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠞⠛⠛⠛⠋⣹⣿⣿⣷⡄⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⣇⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡉⠛⢻⣿⣿⣦⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⢰⠏⠀⠀⠀⢠⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⠿⢛⣿⣿⣿⣿⣿⣿⣿⠈⠻⢿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢠⡏⠀⠀⠀⠀⢸⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢁⣠⣭⣍⡀⠀⠀⠀⠀⠀⠈⠙⠛⠻⢿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⣼⡇⠀⠀⠀⠀⠀⠈⣿⣿⠟⠿⠶⠀⠀⠀⠀⣠⣶⢀⣤⣤⣶⣶⣤⣄⡴⠋⠀⠀⢘⡟⣴⣶⣶⣦⣶⣶⣤⣤⣀⣀⢹⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⠀⠀⠀⣦⠀⠀⠀⠀⠀⣤⡀⠰⣿⣿⣿⣎⠙⠻⣿⣿⣿⣿⠀⠀⠀⣾⣿⣧⣉⣉⣽⣿⣿⣛⡿⢿⣿⣿⠀⠀⠉⠛⠶⠦⣤⣄⠤⢖⡆
-⠀⠀⠀⠀⠀⠀⠀⣿⠃⠀⠀⠀⠀⢰⣿⣿⣿⣷⣤⣴⣿⣿⣿⣿⣿⣿⣷⠀⠀⠈⠛⠋⢿⣄⠀⠀⠈⠙⠻⠿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣶⣶⣦⣤⣄⣀⣠⡤⠚⠁⠀
-⠀⠀⠀⠀⠀⠀⠀⡟⠀⣾⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠛⠀⠀⠀⠀⠀⣿⣿⣿⣶⣦⣤⣤⣤⣴⣶⣶⣿⣿⣿⣿⣿⣁⠹⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⢸⠁⢾⣿⣦⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠃⠀⠀⠀⠀⣰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣌⣳⡀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠸⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⣰⣿⣿⣿⣿⣿⣻⣿⣿⢿⣿⣿⣿⣿⣿⣿⡿⢡⣿⣿⣯⣻⣿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣟⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠙⢿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⢰⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀⠀⢀⣿⣿⠟⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⠋⠁⠀⠀⠀⠀⠀⢻⣿⣿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⡇⣾⣿⣿⣿⣿⠏⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⡀⠠⣾⡿⠏⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⡆⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⡏⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠙⠁⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⡆⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣧⢻⣿⣿⣿⠀⠀⠀⠀⠀⠀⠉⢻⣿⣿⣿⣿⣿⣿⣿⣿⡏⠀⡀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣧⡀⠀⠀⠀Mateo (b. 2002) is a film director based in Barcelona.
-⠀⠀⠀⠀⠀⠀⢨⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⠋⢀⡟⣿⣧⠀⢻⣦⠀⠀⠾⢿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⡄⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠋⠙⣿⣿⡏⠀⠀⠀⠀⠀⠀⢠⡿⠻⣿⣿⠇⢠⠟⠀⣿⡟⠀⠀⠙⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡿⠟⣻⣿⠃⠀⠀⠀
-⠀⠀⠀⠀⠀⢸⠄⢠⣿⣿⡇⠀⠀⠀⠀⠀⠀⢺⡇⢠⣿⡏⢠⣧⣤⣶⣿⠀⠀⠀⠀⠀⠲⣿⡿⠿⠿⠿⠛⠛⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠁⠀⠀⠀⠀Also postproduction, vfx & 3D artist, specialized in
-⠀⠀⠀⠀⠀⢰⣾⣿⣿⠟⠀⠀⠀⠀⠀⠀⠀⠘⢧⣾⣿⠃⢿⣿⢁⣨⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⣾⣿⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⢠⣼⣿⡇⠀⠀⠀⠀⠀       mixing multiformat, playing with artificially flawed imagery and pursuing beauty ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⢀⣴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠋⠹⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⢸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⣼⠋⠀⠀⢹⡇     by pushing boundaries; experimenting with digital tools, 3D and post-production.⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⢀⡾⠿⣿⡇⠀⠀⠀⠀⠀⠀⠀⢰⣿⣦⣤⣶⣾⣧      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⢀⠎⠀⢀⣿⡇⠀⠀⠀⠀⠀⠀⠀⠸⠛⣿⣯⠿⠛⠁     Making the impossible possible.⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⡠⢫⣾⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠻⠿⠯⠿⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-    </pre>
-            
-            <pre class="about-column-mobile" style="font-family: 'Times New Roman', Times, serif; line-height: 1;">
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣤⣶⣶⣦⣤⡀⠀⠀⠀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣴⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⠛⠛⠛⠋⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⣿⣿⡿⠿⠿⠟⠿⠿⠿⠛⠛⠛⠛⠛⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⣿⣄⣀⣀⣀⣀⣤⣤⣤⣶⣖⣒⣻⣿⣭⣭⣭⣭⣭⣭⣍⣛⡓⠶⢤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠙⠓⠒⠛⠛⠉⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠲⣌⡳⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣷⢸⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡟⢸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⠖⠋⠉⠉⠉⠙⠒⠶⠤⢤⣤⣤⣀⣤⣤⣴⡾⢁⡾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢈⣡⣤⣼⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⣦⡀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣿⡀⠀⠀⠀⠀⢘⣿⣿⣿⣿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣧⡀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠀⠀⠀⠀⠙⣷⡀⢀⣱⣀⣹⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣤⣿⣷⣤⣄⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠿⢿⡿⠿⠿⠿⣿⣷⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⢹⡀⠀⣤⠀⠉⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣿⣿⣶⣼⣧⡀⠀⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⡀⠀⠀⠀⠀⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠞⠛⠛⠛⠋⣹⣿⣿⣷⡄⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⣇⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡉⠛⢻⣿⣿⣦⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⢰⠏⠀⠀⠀⢠⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢾⠿⢛⣿⣿⣿⣿⣿⣿⣿⠈⠻⢿⣿⣿⣿⣿⣿⣿⣿⡀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢠⡏⠀⠀⠀⠀⢸⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢁⣠⣭⣍⡀⠀⠀⠀⠀⠀⠈⠙⠛⠻⢿⣿⣿⠃⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⣼⡇⠀⠀⠀⠀⠀⠈⣿⣿⠟⠿⠶⠀⠀⠀⠀⣠⣶⢀⣤⣤⣶⣶⣤⣄⡴⠋⠀⠀⢘⡟⣴⣶⣶⣦⣶⣶⣤⣤⣀⣀⢹⣿⣄⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⠀⠀⠀⣦⠀⠀⠀⠀⠀⣤⡀⠰⣿⣿⣿⣎⠙⠻⣿⣿⣿⣿⠀⠀⠀⣾⣿⣧⣉⣉⣽⣿⣿⣛⡿⢿⣿⣿⠀⠀⠉⠛⠶⠦⣤⣄⠤⢖⡆
-⠀⠀⠀⠀⠀⠀⠀⣿⠃⠀⠀⠀⠀⢰⣿⣿⣿⣷⣤⣴⣿⣿⣿⣿⣿⣿⣷⠀⠀⠈⠛⠋⢿⣄⠀⠀⠈⠙⠻⠿⣿⣿⣿⣿⣿⣿⣿⣧⣤⣶⣶⣦⣤⣄⣀⣠⡤⠚⠁⠀
-⠀⠀⠀⠀⠀⠀⠀⡟⠀⣾⠀⠀⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠛⠀⠀⠀⠀⠀⣿⣿⣿⣶⣦⣤⣤⣤⣴⣶⣶⣿⣿⣿⣿⣿⣁⠹⣦⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⢸⠁⢾⣿⣦⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠃⠀⠀⠀⠀⣰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣌⣳⡀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠸⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⣰⣿⣿⣿⣿⣿⣻⣿⣿⢿⣿⣿⣿⣿⣿⣿⡿⢡⣿⣿⣯⣻⣿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⢰⣿⣿⣿⣿⣿⣿⣟⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠙⢿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⢰⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀⠀⢀⣿⣿⠟⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⠋⠁⠀⠀⠀⠀⠀⢻⣿⣿⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⡇⣾⣿⣿⣿⣿⠏⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⡀⠠⣾⡿⠏⠀⣾⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⡆⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⡏⠀⠀⠀⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠙⠁⠀⠀⢻⣿⣿⣿⣿⣿⣿⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⡆⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣧⢻⣿⣿⣿⠀⠀⠀⠀⠀⠀⠉⢻⣿⣿⣿⣿⣿⣿⣿⣿⡏⠀⡀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣿⣧⡀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⢨⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⠋⢀⡟⣿⣧⠀⢻⣦⠀⠀⠾⢿⣿⣿⣿⣿⣿⣿⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⡄⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠋⠙⣿⣿⡏⠀⠀⠀⠀⠀⠀⢠⡿⠻⣿⣿⠇⢠⠟⠀⣿⡟⠀⠀⠙⠀⠘⣿⣿⣿⣿⣿⣿⣿⣿⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡿⠟⣻⣿⠃⠀⠀⠀
-⠀⠀⠀⠀⠀⢸⠄⢠⣿⣿⡇⠀⠀⠀⠀⠀⠀⢺⡇⢠⣿⡏⢠⣧⣤⣶⣿⠀⠀⠀⠀⠀⠲⣿⡿⠿⠿⠿⠛⠛⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠁⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⢰⣾⣿⣿⠟⠀⠀⠀⠀⠀⠀⠀⠘⢧⣾⣿⠃⢿⣿⢁⣨⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⣾⣿⡟⠁⠀⠀⠀⠀⠀⠀⠀⠀⢠⣼⣿⡇⠀⠀⠀⠀⠀        ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⢀⣴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠋⠹⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⢸⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⣼⠋⠀⠀⢹⡇     ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⢀⡾⠿⣿⡇⠀⠀⠀⠀⠀⠀⠀⢰⣿⣦⣤⣶⣾⣧      ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⢀⠎⠀⢀⣿⡇⠀⠀⠀⠀⠀⠀⠀⠸⠛⣿⣯⠿⠛⠁     ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⡠⢫⣾⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠻⠿⠯⠿⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-    </pre>
-            
-            <div class="about-text-mobile">
-                <p>Mateo (b. 2002) is a film director based in Barcelona.</p>
-                <p>Also postproduction, vfx & 3D artist, specialized in mixing multiformat, playing with artificially flawed imagery and pursuing beauty by pushing boundaries; experimenting with digital tools, 3D and post-production.</p>
-                <p>Making the impossible possible.</p>
-            </div>
-        </div>
-        
-        <div class="right-column">
-            <h2><a href="works.html">works</a></h2>
-            <p>
-                check this out!
-            </p>
-            
-            <h2>connect with me</h2>
-            <ul style="margin-bottom: 50px;">
-                <li>
-                    <a href="https://www.instagram.com/toro.bm" target="_blank" rel="noopener noreferrer">solo instagram</a>
-                </li>
-                <li>
-                    <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener noreferrer">dupla instagram</a>
-                </li>
-                <li>
-                    <a href="mailto:mbm.bravomir@gmail.com">mbm.bravomir@gmail.com</a>
-                </li>
-                <li>
-                    <a href="https://soundcloud.com/toromekaniko/sets/on-the-fringe-of-the-spine" target="_blank" rel="noopener noreferrer">toro mekaniko ♬⋆.˚ 01:43 ─────●─ 03:50 ⇆ㅤ ㅤ◁ㅤ ❚❚ ㅤ▷ ㅤㅤ↻﻿</a>
-                </li>
-            </ul>
-            
-            <div id="secret-link-container" style="padding-top: 150px; text-align: center;"> 
-                <a href="#" id="video-trigger">don't click here</a>
-            </div>
-
-             <div id="watermark" style="padding-top: 100px; text-align: right; font-size: 10px"> 
-                <i style="color:gray">Website designed by <a href="https://martamatroska.github.io/" style="color: gray" target="_blank">@marta.mkv</a></i>
-             </div>
-   
-            <div id="watermark02" style="padding-top: 150px; text-align: right; font-size: 8px; opacity: 0"> 
-                <i style="color: gray">Website designed by @marta.mkv</i>
-             </div>
-            
-        </div>
+<img src="https://cloud.umami.is/p/shm3B2D0T" style="display:none" width="1" height="1" alt="">
+<header>
+  <div class="brand"><img src="assets/Ten-Gallon-Hat-icon.png" alt="">toro bravo</div>
+  <div class="m"><a href="works.html">Works</a></div>
+  <div class="m" data-menu>
+    <button>About</button>
+    <div class="dd">
+      <div class="ttl">About</div>
+      <p>Mateo (b. 2002) is a film director based in Barcelona.</p>
+      <p>Also postproduction, vfx &amp; 3D artist, specialized in mixing multiformat, playing with artificially flawed imagery and pursuing beauty by pushing boundaries; experimenting with digital tools, 3D and post-production.</p>
+      <p>Making the impossible possible.</p>
     </div>
-    
-<marquee id="texto-marquee"> ᕦ(òᴥó)ᕥ LAUS ORO - TRABAJO LIBRE ESTUDIANTE - AUDIOVISUAL - “Primavera - Fun Train” // LAUS PLATA - TRABAJO LIBRE ESTUDIANTE - AUDIOVISUAL - “Friday the 13th” // ISABEL COIXET’S FASHIONERS OF THE WORLD - BEST FASHION FILM AWARD (2023) - “No Land to Call Our Own” // LCI FASHION FILM FESTIVAL 2023 OFFICIAL SELECTION - “Amenoia”</marquee>
+  </div>
+  <div class="m" data-menu>
+    <button>Contact</button>
+    <div class="dd">
+      <a href="https://www.instagram.com/toro.bm" target="_blank" rel="noopener">solo instagram <span class="k">@toro.bm</span></a>
+      <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">dupla instagram <span class="k">@_.atomico</span></a>
+      <a href="mailto:mbm.bravomir@gmail.com">mail <span class="k">mbm.bravomir@gmail.com</span></a>
+      <a href="https://soundcloud.com/toromekaniko/sets/on-the-fringe-of-the-spine" target="_blank" rel="noopener">toro mekaniko <span class="k">♬ soundcloud</span></a>
+      <hr>
+      <a href="#" id="secret-trigger">don't click here <span class="k">⚠</span></a>
+    </div>
+  </div>
+  <div class="m"><a href="https://attomico.github.io" target="_blank" rel="noopener">Atómico!</a></div>
+  <div class="tag">director &amp; postproduction / vfx / 3d artist · ½ of <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">@_.atomico</a></div>
+</header>
 
-<video loop muted id="fullscreen-video" playsinline>
-    <source src="assets/50c87f59dbc90fef9dfe173914bee00a.mp4" type="video/mp4">
+<main id="vp"><div id="loading">Loading…</div></main>
+
+<video id="secret" loop playsinline preload="none">
+  <source src="assets/50c87f59dbc90fef9dfe173914bee00a.mp4" type="video/mp4">
 </video>
 
 <script>
-    document.getElementById('video-trigger').addEventListener('click', function(e) {
-        // 1. Previene la navegación por defecto del enlace
-        e.preventDefault();
-
-        // 2. Obtiene el elemento de video
-        var video = document.getElementById('fullscreen-video');
-
-        // 3. Muestra el video (cambia el display de 'none' a 'block')
-        video.style.display = 'block'; 
-
-        // 4. Intenta reproducir el video
-        var playPromise = video.play();
-
-        if (playPromise !== undefined) {
-            playPromise.then(_ => {
-                console.log("Video de fondo iniciado.");
-            })
-            .catch(error => {
-                // Esto podría ocurrir si el navegador bloquea la reproducción por alguna razón.
-                console.error("Error al intentar reproducir el video:", error);
-            });
-        }
-    });
-
-    const marquee = document.getElementById('texto-marquee');
-    if (marquee) {
-        marquee.addEventListener('mouseover', function() {
-            this.stop();
-            console.log("Marquee pausado.");
-        });
-
-        marquee.addEventListener('mouseout', function() {
-            this.start();
-            console.log("Marquee reanudado.");
-        });
-    }
+  const menus=[...document.querySelectorAll('[data-menu]')];
+  menus.forEach(m=>m.querySelector('button').addEventListener('click',e=>{
+    e.stopPropagation(); const o=m.classList.contains('open') && Date.now()-(m._hov||0)>350;
+    menus.forEach(x=>x.classList.remove('open')); if(!o) m.classList.add('open');
+  }));
+  menus.forEach(m=>m.querySelector('button').addEventListener('mouseenter',()=>{
+    if(menus.some(x=>x.classList.contains('open')) && !m.classList.contains('open')){menus.forEach(x=>x.classList.remove('open'));m.classList.add('open');m._hov=Date.now();}
+  }));
+  document.addEventListener('click',e=>{ if(!e.target.closest('.dd')) menus.forEach(x=>x.classList.remove('open')); });
+  const sv=document.getElementById('secret');
+  function hideSecret(){ sv.pause(); sv.style.display='none'; }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){menus.forEach(x=>x.classList.remove('open')); hideSecret();} });
+  document.getElementById('secret-trigger').addEventListener('click',e=>{
+    e.preventDefault(); menus.forEach(x=>x.classList.remove('open'));
+    sv.style.display='block'; sv.play().catch(()=>{});
+  });
+  sv.addEventListener('click',hideSecret);
 </script>
-    
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+
+const vp = document.getElementById('vp');
+const loadingEl = document.getElementById('loading');
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (e) { loadingEl.textContent = 'WebGL not available'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+vp.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
+
+/* Blender "Solid" look: studio lights fixed to the view, light grey base */
+const solid = new THREE.ShaderMaterial({
+  side: THREE.DoubleSide,
+  uniforms: { base: { value: new THREE.Color(0.80, 0.80, 0.80) } },
+  vertexShader: `
+    varying vec3 vN; varying vec3 vV;
+    void main(){
+      vec4 mv = modelViewMatrix * vec4(position,1.0);
+      vN = normalize(normalMatrix * normal); vV = -mv.xyz;
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    uniform vec3 base; varying vec3 vN; varying vec3 vV;
+    void main(){
+      vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n;
+      vec3 v = normalize(vV);
+      vec3 L1 = normalize(vec3(-0.45, 0.70, 0.55));
+      vec3 L2 = normalize(vec3( 0.75, 0.10, 0.45));
+      vec3 L3 = normalize(vec3( 0.05,-0.90, 0.30));
+      float d1 = max(dot(n,L1),0.0), d2 = max(dot(n,L2),0.0), d3 = max(dot(n,L3),0.0);
+      float hemi = 0.5 + 0.5*n.y;
+      vec3 c = base * (0.16 + 0.20*hemi + 0.66*d1 + 0.24*d2 + 0.10*d3);
+      vec3 h = normalize(L1 + v);
+      c += 0.10 * pow(max(dot(n,h),0.0), 28.0);
+      c += 0.05 * pow(1.0 - max(dot(n,v),0.0), 3.0);
+      gl_FragColor = vec4(c, 1.0);
+    }`
+});
+
+
+const rig = new THREE.Group(); scene.add(rig);   // head pivot
+let eyes = [], center = new THREE.Vector3(), size = new THREE.Vector3(), eyeMid = new THREE.Vector3();
+let ready = false, frontX = 0;
+
+const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+new GLTFLoader().setDRACOLoader(draco).load('assets/baby.glb', (g) => {
+  const root = g.scene;
+  let tris = 0;
+  root.traverse(o => { if (o.isMesh) { o.material = solid; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
+  const box = new THREE.Box3().setFromObject(root);
+  box.getCenter(center); box.getSize(size); frontX = box.max.x;
+
+  // pivot near the neck so head moves like a mounted animatronic
+  const pivot = new THREE.Vector3(center.x, box.min.y + size.y * 0.25, center.z);
+  rig.position.copy(pivot);
+  root.position.sub(pivot);
+  rig.add(root);
+
+  eyes = ['EYE L', 'EYE R'].map(n => root.getObjectByName(n.replace(' ', '_')) || root.getObjectByName(n)).filter(Boolean);
+  eyes.forEach(e => {
+    e.userData.rest = e.quaternion.clone();
+    e.userData.fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(e.quaternion); // pupil axis, parent space
+  });
+  eyeMid.set(0, 0, 0); eyes.forEach(e => eyeMid.add(e.position)); eyeMid.multiplyScalar(1 / Math.max(eyes.length, 1));
+
+    loadingEl.remove();
+  ready = true; resize();
+}, undefined, (err) => { loadingEl.textContent = 'Could not load model'; console.error(err); });
+
+/* framing: face points +X; screen right = -Z */
+const camElev = THREE.MathUtils.degToRad(1);
+function resize() {
+  const w = vp.clientWidth, h = vp.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  if (ready) {
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    // landscape: show ~78% of head height (top of skull & chin cropped); portrait: head ~ full width
+    const dH = (size.y * 0.78 / 2) / t;
+    const dW = (size.z * 0.92 / 2) / (t * camera.aspect);
+    let d = Math.max(dH, dW) + size.x * 0.12;
+    if (camera.aspect < 0.8) d = (size.z * 0.6 / 2) / (t * camera.aspect) + (frontX - center.x); // portrait: face edge to edge
+    const look = new THREE.Vector3(center.x, camera.aspect < 0.8 ? center.y + size.y * 0.06 : eyeMid.y - size.y * 0.08, center.z); // between eyes and mouth
+    camera.position.set(look.x + d * Math.cos(camElev), look.y + d * Math.sin(camElev), look.z);
+    camera.lookAt(look);
+    camera.near = d * 0.05; camera.far = d * 20;
+  }
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); new ResizeObserver(resize).observe(vp);
+
+/* pointer → look target (normalized -1..1, y up) */
+const ptr = new THREE.Vector2(0, 0), look = new THREE.Vector2(0, 0);
+let lastMove = -1e9;
+function onPtr(x, y) {
+  const r = vp.getBoundingClientRect();
+  ptr.set(((x - r.left) / r.width) * 2 - 1, -(((y - r.top) / r.height) * 2 - 1));
+  ptr.clampScalar(-1.6, 1.6);
+  lastMove = performance.now();
+}
+addEventListener('pointermove', e => onPtr(e.clientX, e.clientY), { passive: true });
+addEventListener('pointerdown', e => onPtr(e.clientX, e.clientY), { passive: true });
+addEventListener('touchmove', e => { const t = e.touches[0]; if (t) onPtr(t.clientX, t.clientY); }, { passive: true });
+window.__look = (x, y) => { ptr.set(x, y); lastMove = performance.now(); };
+
+// idle wandering (and default on touch screens)
+const wander = new THREE.Vector2(); let nextWander = 0;
+// servo twitches
+const twitch = new THREE.Vector2(); let twitchUntil = 0, nextTwitch = 2000;
+
+const MAX_YAW = THREE.MathUtils.degToRad(34), MAX_PITCH = THREE.MathUtils.degToRad(24);
+const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), F = new THREE.Vector3(1, 0, 0);
+let prev = performance.now();
+
+function frame(now) {
+  const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
+  if (ready) {
+    let tx = ptr.x, ty = ptr.y;
+    if (now - lastMove > 4000) {
+      if (now > nextWander) { wander.set((Math.random() * 2 - 1) * 0.9, (Math.random() * 2 - 1) * 0.6); nextWander = now + 1200 + Math.random() * 2200; }
+      tx = wander.x; ty = wander.y;
+    }
+    if (now > nextTwitch) { twitch.set((Math.random() - .5) * 0.14, (Math.random() - .5) * 0.10); twitchUntil = now + 120 + Math.random() * 120; nextTwitch = now + 1800 + Math.random() * 4200; }
+    if (now < twitchUntil) { tx += twitch.x; ty += twitch.y; }
+
+    // eyes: fast & snappy, slightly stepped like a servo
+    const k = 1 - Math.exp(-dt * 16);
+    look.x += (tx - look.x) * k; look.y += (ty - look.y) * k;
+    const hum = Math.sin(now * 0.09) * 0.0025;
+
+    // head: slow, small, lagging
+    const hk = 1 - Math.exp(-dt * 2.2);
+    rig.rotation.y += (THREE.MathUtils.clamp(look.x, -1, 1) * 0.10 - rig.rotation.y) * hk;  // turn toward cursor
+    rig.rotation.z += (THREE.MathUtils.clamp(look.y, -1, 1) * 0.06 - rig.rotation.z) * hk;   // nod up/down
+    rig.rotation.x = Math.sin(now * 0.0007) * 0.012;                                         // idle sway
+
+    const yaw = THREE.MathUtils.clamp(look.x, -1.2, 1.2) * MAX_YAW + hum;
+    const pitch = THREE.MathUtils.clamp(look.y, -1.2, 1.2) * MAX_PITCH;
+    // target point in head space: forward +X, right = -Z, up = +Y, converging a few units ahead
+    const dist = size.x * 0.9;
+    const target = new THREE.Vector3(eyeMid.x + dist, eyeMid.y + Math.tan(pitch) * dist, eyeMid.z - Math.tan(yaw) * dist);
+    eyes.forEach(e => {
+      tmpV.copy(target).sub(e.position).normalize();
+      tmpQ.setFromUnitVectors(e.userData.fwd, tmpV);
+      e.quaternion.copy(tmpQ).multiply(e.userData.rest);
+    });
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>
