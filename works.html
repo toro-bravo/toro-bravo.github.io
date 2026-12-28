@@ -42,6 +42,9 @@
   .col{position:relative;flex:0 0 20vw;width:20vw;overflow:hidden;border-right:1px solid #000;
        transition:flex-basis .55s cubic-bezier(.7,0,.2,1), width .55s cubic-bezier(.7,0,.2,1)}
   .col:last-child{border-right:0}
+  .col{transition:flex-basis .55s cubic-bezier(.7,0,.2,1), width .55s cubic-bezier(.7,0,.2,1), opacity .35s}
+  .col:not(.big){opacity:.5}
+  .col:not(.big) .item .band{background:#cfcfcf}
   .col.big{flex-basis:var(--big);width:var(--big);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
   .col.big::-webkit-scrollbar{display:none}
   .inner{width:var(--big);transform-origin:0 0;transition:transform .55s cubic-bezier(.7,0,.2,1)}

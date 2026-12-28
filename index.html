@@ -89,9 +89,7 @@
 
 <main id="vp"><canvas id="overlay"></canvas><pre id="data"></pre><div id="loading">Loading…</div></main>
 
-<video id="secret" loop playsinline preload="none">
-  <source src="assets/50c87f59dbc90fef9dfe173914bee00a.mp4" type="video/mp4">
-</video>
+<video id="secret" playsinline preload="none"></video>
 
 <script>
   const menus=[...document.querySelectorAll('[data-menu]')];
@@ -108,7 +106,7 @@
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){menus.forEach(x=>x.classList.remove('open')); hideSecret();} });
   document.getElementById('secret-trigger').addEventListener('click',e=>{
     e.preventDefault(); menus.forEach(x=>x.classList.remove('open'));
-    sv.style.display='block'; sv.play().catch(()=>{});
+    window.dispatchEvent(new Event('toro:chaos'));
   });
   sv.addEventListener('click',hideSecret);
 </script>
