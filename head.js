@@ -179,7 +179,7 @@ const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const rtComp = new THREE.WebGLRenderTarget(1, 1);
 const crunch = new THREE.ShaderMaterial({
   depthTest: false, depthWrite: false,
-  uniforms: { t: { value: rtComp.texture }, res: { value: new THREE.Vector2(1, 1) }, px: { value: 1 }, amt: { value: 2.6 } },
+  uniforms: { t: { value: rtComp.texture }, res: { value: new THREE.Vector2(1, 1) }, px: { value: 1 }, amt: { value: 5.2 } },
   vertexShader: `varying vec2 uv0; void main(){ uv0 = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
   fragmentShader: `
     uniform sampler2D t; uniform vec2 res; uniform float px, amt; varying vec2 uv0;
@@ -306,6 +306,16 @@ const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
 const eyeDeg = [[0, 0], [0, 0]];
 let prev = performance.now(), frameN = 0, fps = 60;
 
+/* ---------- "don't click here": crazy eyes + exposure / shadow / invert flicker ---------- */
+let chaos = false, chaosT = [[0, 0], [0, 0]], chaosNext = [0, 0], fxNext = 0;
+const FX = ['invert(1)', 'brightness(2.6) contrast(1.4)', 'brightness(.45) contrast(3.2)', 'invert(1) contrast(2.5)', 'none', 'brightness(4)', 'contrast(6) grayscale(1)'];
+function startChaos() { chaos = true; }
+function stopChaos() { chaos = false; document.body.style.filter = ''; }
+window.addEventListener('toro:chaos', () => setTimeout(() => { startChaos();
+  const end = () => { stopChaos(); removeEventListener('pointerdown', end, true); removeEventListener('keydown', end, true); };
+  addEventListener('pointerdown', end, true); addEventListener('keydown', end, true);
+}, 0));
+
 /* ---------- overlay drawing ---------- */
 const project = (v) => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H, p.z]; };
 const YEL = '#ffcb4c';
@@ -395,7 +405,18 @@ function frame(now) {
     const pitch = THREE.MathUtils.clamp(look.y, -1.2, 1.2) * MAX_PITCH;
     const dist = size.x * 0.9;
     const target = new THREE.Vector3(eyeMid.x + dist, eyeMid.y + Math.tan(pitch) * dist, eyeMid.z - Math.tan(yaw) * dist);
+    if (chaos) {
+      // flicker: new exposure / shadow / invert state every 30-90 ms
+      if (now > fxNext) { document.body.style.filter = FX[(Math.random() * FX.length) | 0]; fxNext = now + 30 + Math.random() * 60; }
+      rig.rotation.y += (Math.random() - .5) * 0.05; rig.rotation.z += (Math.random() - .5) * 0.04;
+    }
     eyes.forEach((e, i) => {
+      if (chaos) {
+        // each eye on its own, snapping to random extremes
+        if (now > chaosNext[i]) { chaosT[i] = [(Math.random() * 2 - 1) * 1.9, (Math.random() * 2 - 1) * 1.6]; chaosNext[i] = now + 40 + Math.random() * 140; }
+        const d = size.x * 0.9;
+        target.set(eyeMid.x + d, eyeMid.y + Math.tan(chaosT[i][1] * MAX_PITCH) * d, eyeMid.z - Math.tan(chaosT[i][0] * MAX_YAW) * d);
+      }
       tmpV.copy(target).sub(e.position).normalize();
       eyeDeg[i][0] = THREE.MathUtils.radToDeg(Math.atan2(-tmpV.z, tmpV.x));
       eyeDeg[i][1] = THREE.MathUtils.radToDeg(Math.asin(tmpV.y));

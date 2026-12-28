@@ -37,7 +37,9 @@
 
   :root{--cy:#ffffff;--ye:#ffc94d;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--big:60vw}
   #cols{position:fixed;top:26px;left:0;bottom:0;display:flex;width:max-content;transition:transform .6s cubic-bezier(.7,0,.2,1)}
-  .col.focus{overflow:hidden}
+  .col.focus{overflow-y:auto;scroll-snap-type:y mandatory}
+  .col.focus .item{scroll-snap-align:start}
+  .col.focus .chead{scroll-snap-align:start}
   .col.focus .chead{position:relative}
   .col{position:relative;flex:0 0 20vw;width:20vw;overflow:hidden;border-right:1px solid #000;
        transition:flex-basis .55s cubic-bezier(.7,0,.2,1), width .55s cubic-bezier(.7,0,.2,1)}
@@ -58,11 +60,12 @@
        filter:grayscale(1) contrast(1.15);transition:filter .3s}
   .item:hover video{filter:none}
   .item{cursor:zoom-in}
-  .item.open{cursor:zoom-out}
+  .col.focus .item{cursor:zoom-out}
   a.watch{text-decoration:underline;cursor:pointer}
   a.watch:hover{background:#000;color:var(--ye)}
   .item video{transition:height .55s cubic-bezier(.7,0,.2,1)}
-  .item.open video{aspect-ratio:auto;height:calc(100vh - 26px - var(--bh,60px));object-fit:contain;filter:none;background:#000}
+  .col.focus .item video{aspect-ratio:auto;height:calc(100vh - 26px - var(--bh,60px));object-fit:contain;filter:none;background:#000}
+  .col.focus .item .band{min-height:var(--bh,60px)}
   .foot{font-family:var(--mono);font-size:14px;padding:14px 10px 18px;text-align:center}
   @media (max-width:760px){
     :root{--big:76vw}
@@ -140,8 +143,8 @@ COLS.forEach((c, ci) => {
       (w.video ? `<video muted loop playsinline preload="metadata" data-src="${esc(w.video)}"></video>` : '');
     it.addEventListener('click', e => {
       if (e.target.closest('a.watch')) return;                 // [watch] opens the link
-      if (it.classList.contains('open')) closeItem(col);       // click again: back to where it was
-      else openItem(col, it);                                  // click: expand
+      if (col.classList.contains('focus')) closeItem(col, it); // any click while big: back to columns
+      else openItem(col, it);                                  // click: everything in this column goes big
     });
     inner.appendChild(it);
   });
@@ -161,11 +164,13 @@ function openItem(col, it) {
   col.style.setProperty('--bh', it.querySelector('.band').offsetHeight + 'px');
   setBig(col, true);
   const v = it.querySelector('video'); if (v) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
-  col.scrollTo({ top: it.offsetTop, behavior: 'smooth' });
+  requestAnimationFrame(() => col.scrollTo({ top: it.offsetTop, behavior: 'auto' }));
+  setTimeout(() => col.scrollTo({ top: it.offsetTop, behavior: 'auto' }), 600);
 }
-function closeItem(col) {
+function closeItem(col, it) {
   setBig(col);
-  setTimeout(() => col.scrollTo({ top: savedTop, behavior: 'smooth' }), 620);   // after the video has shrunk back
+  // land back on the project you clicked, in the small layout
+  setTimeout(() => col.scrollTo({ top: it ? Math.max(0, it.offsetTop - col.querySelector('.chead').offsetHeight) : savedTop, behavior: 'smooth' }), 620);
 }
 function setBig(target, focus = false) {
   if (!focus) { document.querySelectorAll('.item.open').forEach(x => x.classList.remove('open')); focused = null; }
