@@ -1,625 +1,188 @@
 <!DOCTYPE html>
-<html lang='en'>
-
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta charset="utf-8">
+<title>toro bravo · works</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="assets/Ten-Gallon-Hat-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:#000;
+    font:12px/1.4 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .m > a.cur{background:#000;color:#fff}
+  a.brand{color:#000}
+  header{position:fixed;top:0;left:0;right:0;height:26px;background:#fff;border-bottom:1px solid #000;
+         display:flex;align-items:center;gap:2px;padding:0 6px;z-index:10;user-select:none}
+  .brand{font-weight:600;padding:0 8px 0 4px;white-space:nowrap}
+  .brand img{width:14px;height:14px;vertical-align:-3px;margin-right:6px;image-rendering:pixelated}
+  .m{position:relative}
+  .m > button, .m > a{all:unset;cursor:pointer;display:block;padding:3px 8px;border-radius:4px;white-space:nowrap}
+  .m > button:hover, .m > a:hover, .m.open > button{background:#000;color:#fff}
+  .tag{margin-left:auto;color:#777;padding-right:6px;white-space:nowrap}
+  .tag a{color:#000}
+  .dd{display:none;position:absolute;top:24px;left:0;min-width:210px;background:#fff;
+      border:1px solid #000;border-radius:6px;padding:4px}
+  .m.open .dd{display:block}
+  .dd a{display:flex;justify-content:space-between;gap:24px;padding:3px 8px;border-radius:3px;white-space:nowrap}
+  .dd a:hover{background:#000;color:#fff}
+  .dd .k{color:#888}
+  .dd a:hover .k{color:#ffffffb0}
+  .dd hr{border:0;border-top:1px solid #ddd;margin:4px 2px}
+  .dd p{margin:4px 8px;max-width:300px;white-space:normal}
+  .dd .ttl{color:#888;padding:2px 8px 4px;font-size:11px}
 
-    <title>toro bravo</title>
-    <meta name="keywords" content="director de cine, vfx artist, postproduccion, 3d artist, barcelona, toro bravo, atomico, film director, portfolio, multiformato, video experimental">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="icon" href="assets/Ten-Gallon-Hat-icon.png">
-
-    <style>
-        /* ESTILOS BASE */
-        body {
-            /* Color de fondo por defecto */
-            background-color: #F5F5F5;
-            color: black;
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 13px;
-            margin-top: 0;
-            margin-left: 1rem;
-            margin-right: 1rem;
-        }
-
-        a, h1 {
-            color: #0D47A1;
-            margin-top: 0;
-        }
-
-        /* AJUSTE: Estilo para el modo invertido */
-        .invert-mode {
-            filter: invert(100%);
-            /* Sobreescribimos el color de fondo que fue invertido por el filtro */
-            background-color: #231511 !important;
-        }
-
-        /* 💡 NUEVA REGLA: Estilo para el enlace estático "over here" */
-        .static-link {
-            color: #F5F5F5 !important;
-            font-size: 8px;
-            text-decoration: none;
-            margin-left: 10px;
-        }
-
-        /* 💡 NUEVA REGLA: Contrarresta la inversión solo en el enlace estático */
-        .invert-mode .static-link {
-            filter: invert(100%);
-        }
-
-        /* Estilos generales de texto */
-        .text {
-            margin: 0 0 9px 0;
-            width: auto;
-            color: black;
-            font-size: 13px;
-            font-family: 'Times New Roman', Times, serif;
-            letter-spacing: -.3px;
-        }
-
-        /* Estilo para el contenedor principal y centrado */
-        #content {
-            width: 100%;
-            margin: 0 auto;
-            padding: 20px 0;
-            overflow: auto;
-        }
-
-        /* Estilo para los bloques de video (Responsivo y Centrado) */
-        .video-block {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 30px;
-            max-width: 850px;
-            width: 95%;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .filter-options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .video-block.hidden {
-            display: none;
-        }
-
-        .filter-link.active {
-            font-weight: bold;
-            text-decoration: none !important;
-            color: black;
-        }
-
-        /* Videos adaptables */
-        .lazy-video {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-width: 100%;
-        }
-
-        /* Estilo de pie de imagen/descripción (caption) */
-        .video-caption {
-            margin: 5px 0 0 0;
-            text-align: center;
-            width: 100%;
-            font-size: 13px;
-            font-family: 'Times New Roman', Times, serif;
-            letter-spacing: -.3px;
-            color: black;
-        }
-
-        /* Contenedor del video */
-        .video-container {
-            position: relative;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-        }
-
-        /* HR separator style */
-        hr {
-            border: none;
-            height: 1px;
-            background-color: #0D47A1;
-            margin: 20px auto;
-            width: 100%;
-        }
-    </style>
-
+  :root{--ink:#2b2b2b;--pale:#ececf0;--yel:#ffcb4c;--mono:'Courier Prime','Courier New',Courier,monospace}
+  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:56px 3vw 30vh}
+  .list{display:flex;flex-direction:column;align-items:center;min-width:0}
+  html,body{overflow-x:hidden}
+  .bar,.idx{width:100%;text-align:center;font-family:var(--mono);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar{background:var(--ink);color:#fff;font-size:clamp(15px,1.55vw,22px);letter-spacing:.05em;padding:.32em 1em .28em}
+  .idx{background:var(--pale);color:#555;font-size:12px;letter-spacing:.06em;padding:3px 1em 2px}
+  .head{margin-bottom:28px}
+  .head .idx.top{font-size:clamp(14px,1.3vw,18px);color:#000;padding:.35em 1em .3em}
+  .cat{width:100%;margin:26px 0 10px}
+  .cat .bar{font-size:clamp(16px,1.8vw,26px)}
+  .p{width:82%;cursor:pointer;margin-top:6px}
+  .p .bar{transition:background .12s}
+  .p:hover .bar{background:#000}
+  .p.on .bar{background:var(--yel);color:#000}
+  .p.on .idx{background:#fff3cf;color:#000}
+  .side{position:relative}
+  #player{position:absolute;left:0;right:0;display:none}
+  #player.show{display:block}
+  #player video{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000;cursor:pointer}
+  #player .cap{font-family:var(--mono);font-size:13px;line-height:1.4;padding:8px 0 0}
+  #player .cap .t{background:var(--yel);padding:2px 6px;text-transform:uppercase;letter-spacing:.04em}
+  #player .cap .s{color:#555;margin-top:6px}
+  #player .cap a{text-decoration:underline}
+  #player .snd{font-family:var(--mono);font-size:11px;color:#777;margin-top:4px}
+  @media (max-width:760px){
+    .tag{display:none}
+    .dd{position:fixed;left:6px;right:6px;top:28px;min-width:0}
+    main{grid-template-columns:minmax(0,1fr);padding:44px 12px 20vh}
+    .side{display:none}
+    .p{width:100%}
+    #player{position:static;margin:8px 0 14px;width:100%}
+    .bar{font-size:15px}
+  }
+</style>
 </head>
-
 <body>
-    <div id="content">
-        <div class="container">
-
-            <div class="text filter-options">
-                <div><h2><a href='index' style="text-decoration:underline;">Back</a></h2></div>
-
-                <div style="display:flex; align-items:flex-end;">
-                    <button id="invertButton" style="
-                        background: none;
-                        border: 0px solid yellow;
-                        color: #0D47A1;
-                        cursor: help;
-                        font-family: monospace;
-                        font-size: 40px;
-                    ">𓃓</button>
-                    <a href="graphic.html" class="static-link">over here</a>
-                </div>
-
-                <div id="filters"><h2>
-                    <a href="#" class="filter-link active" data-type="all" style="text-decoration:underline;">All</a>  |  
-                    <a href="#" class="filter-link" data-type="director" style="text-decoration:underline;">DIRECTOR</a>  |  
-                    <a href="#" class="filter-link" data-type="postproduction" style="text-decoration:underline;">POSTPRODUCTION</a>  |  
-                    <a href="#" class="filter-link" data-type="graphic" style="text-decoration:underline;">GRAPHIC</a>  |  
-                    <a href="#" class="filter-link" data-type="film" style="text-decoration:underline;">FILM</a>
-                </h2></div>
-            </div>
-
-            <HR>
-
-   <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/51271269/50437eb0d3f881539f435ea7477edb8a.mp4?1791751999"></video>
-                </div>
-                <div class="video-caption">
-                    **FCB x NIKE - "Third Kit"** <i>(Campaign)</i><br>
-                    Directed by [Atómico!] <a href="https://www.instagram.com/p/Db7pM_Aunew/" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/43706515/54565c766d1da3d54bcfd38781b0e14e.mp4?1771405668"></video>
-                </div>
-                <div class="video-caption">
-                    **CUPRA - "OWN THE WHEEL"** <i>(Campaign)</i><br>
-                    Directed by [Toro], Agency (Fuego Camina Conmigo), Production Company (CANADA) <a href="https://www.instagram.com/p/DUsyBKmCCC2/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/53355175/177c2082a74107d4962a61523322b3d6.mp4?1795778857"></video>
-                </div>
-                <div class="video-caption">
-                    **A.CHAL x HIGHXTAR** <i>(Editorial)</i><br>
-                    Directed by [Atómico!] <a href="https://attachments.are.na/53355175/177c2082a74107d4962a61523322b3d6.mp4?1795778857" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/53383273/8a1222ea6c6ec46940266cc8b65b637d.mp4?1795806786"></video>
-                </div>
-                <div class="video-caption">
-                    **"WHEN YOU FEEL IT."** <i>(Editorial)</i><br>
-                    Directed by [Atómico!] <a href="https://www.instagram.com/p/DYzLpy0CsIh/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/53355444/24a6cb27d226adf8d52cae597d548c28.mp4?1795779217"></video>
-                </div>
-                <div class="video-caption">
-                    **GNG - "Mesh Drop"** <i>(Campaign)</i><br>
-                    Directed by [Atómico!] <a href="https://www.instagram.com/p/DcmDyRTiLZX/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/53886779/b6fefa672de50cbb2bcf191d48df1e4f.mp4?1796467849"></video>
-                </div>
-                <div class="video-caption">
-                    **CARLOS DE JACOBA & CIUTAT - "Perfume de Manzana"** <i>(Music Video)</i><br>
-                    Directed by [Atómico!] <a href="https://www.youtube.com/watch?v=qAX0PYNUg2I" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41581838/be496db8c09f203224a338c16159b7b7.mp4?1764883379"></video>
-                </div>
-                <div class="video-caption">
-                    **ROSALIA "LUX" - Listening Parties** <i>(Event Visuals)</i><br>
-                    Postproduction by [CANADA] <a href="https://www.instagram.com/p/DQw74XSCP9j/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/51271121/ef6abad78be1bd200ec59ff080e9cfdb.mp4?1791751756"></video>
-                </div>
-                <div class="video-caption">
-                    **LUCHO RK - "Retrica"** <i>(Music Video)</i><br>
-                    Directed by [Atómico!] <a href="https://www.youtube.com/watch?v=B1-YKd0_BH4" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/53383360/ff6eec74c2ea83bb829365d8eed6f85a.mp4?1795807092"></video>
-                </div>
-                <div class="video-caption">
-                    **"HORSES"** <i>(Music Video / Film)</i><br>
-                    Directed by [Atómico!] <a href="https://www.instagram.com/p/Dd9jonMq3M_/" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/46149927/d80402d3206d170bf42eaedee1529b82.mp4?1778773460"></video>
-                </div>
-                <div class="video-caption">
-                    **NAIARA - "Celos""** <i>(Music Video)</i><br>
-                    Directed by [Atómico!] <a href="https://www.youtube.com/watch?v=JEyW7KX_SWM" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/47377061/18c5b93f1712b2eb2b00504863c0713c.mp4?1782669332"></video>
-                </div>
-                <div class="video-caption">
-                    **"VACATION"** <i>(Video Art)</i><br>
-                    Directed & Postproduction by [Toro] <a href="https://www.instagram.com/p/DZ8BFJojkTi/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41258307/126a0fc66f7b1b2e00d712042e168976.mp4?1763664013"></video>
-                </div>
-                <div class="video-caption">
-                    **HYENNAS** <i>(Video Art)</i><br>
-                    Directed by [Atómico!] <a href="https://www.instagram.com/p/DHmBNZ_ISKi/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41581566/01a67e2539b0732918fe6b6b498d7fbe.mp4?1764882604"></video>
-                </div>
-                <div class="video-caption">
-                    **TORO MEKANIKO - "No Me Gusta Como me miras Ni Como Te Mueves"** <i>(MV)</i><br>
-                    Directed by [Toro] <a href="https://www.instagram.com/p/DPjq1quCPo5/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41258875/20f1de0d81350a5df9a64fbf05a82bad.mp4?1763665851"></video>
-                </div>
-                <div class="video-caption">
-                    **CORA NOVOA - "No Faith, No Fear"** <i>(Music Video)</i><br>
-                    Directed by [Atómico!] <a href="https://youtu.be/Rw54TqiWgdY?si=srW65vj23kOCGDTf" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41258880/fa2fde860409be2ce33102d47bb4dd38.mp4?1763665856"></video>
-                </div>
-                <div class="video-caption">
-                    **CORA NOVOA - "Todo X Ti"** <i>(Music Video)</i><br>
-                    Directed by [Atómico!] <a href="https://youtu.be/r5NWRnzcXAg?si=qrOVXA1UfZtXZUIP" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/43706429/d4aebbf201f59786180c1377b50dd0bd.mp4?1771405128"></video>
-                </div>
-                <div class="video-caption">
-                    **JÄGERMUSIC - Roster 2026"** <i>(Video Announcment)</i><br>
-                    Directed & Post by [Toro], Agency (Gallery Studios) <a href="https://www.instagram.com/p/DUlbZmziCP8/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41581519/9c48afdbd11f681d9327d18226782616.mov?1764882312"></video>
-                </div>
-                <div class="video-caption">
-                    **TRIQUELL - Paco Deluxe "Visualizers"** <i>(Visualizers)</i><br>
-                    Directed by [Atómico!] <a href="https://youtu.be/Pryo1J6wNdE?si=B3rXKpd8Erh4cXpo" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block director">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41258922/c6067fc1c16d9a806467651b4da77ccd.mp4?1763665935"></video>
-                </div>
-                <div class="video-caption">
-                    **MARIA RODÉS - Malo** <i>(Visualizer)</i><br>
-                    Directed by [Toro] <a href="https://youtu.be/Ufc0dooTf2o?si=BS_C5Hu38129Sq45" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41581732/1d87def39b892c500a83f3e3aa9e1848.mov?1764883121"></video>
-                </div>
-                <div class="video-caption">
-                    **AUDI x The Clueless AI - "The Face of Technology"** <i>(Campaign)</i><br>
-                    Postproduction by [Toro] <a href="https://www.instagram.com/reel/DCUuMqEqMIP/" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41812146/a2f7a161ecd0178fcfa77c12b4afefbe.mp4?1765800310"></video>
-                </div>
-                <div class="video-caption">
-                    **"SIPS by PEPSI" - GALLERY SESIONS** <i>(Campaign)</i><br>
-                    Postproduction by [Toro] <a href="https://www.youtube.com/watch?v=OjiHlcWR2hk" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41812391/f9f18f95c840a295580f4c41ad3c8d69.mp4?1765801763"></video>
-                </div>
-                <div class="video-caption">
-                    **MONACO "L'enfant" - Fashion Film** <i>(Fashion Film)</i><br>
-                    Postproduction by [Toro] <a href="https://youtu.be/lXJZlR1dVpk?si=J5R9Xdq2Usk7XqY7" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41582008/648748faf4bc205c43d9ad81cf9b2bbf.mp4?1764883940"></video>
-                </div>
-                <div class="video-caption">
-                    **VEN'NUS x MUSHKA - "No Existiran"** <i>(Music Video)</i><br>
-                    Postproduction by [Toro] <a href="https://youtu.be/7uaEwBDyUIo?si=bH2EIFwmQS3DyZMr" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41258250/0cbd36c371f88cb56146e5bec2408ba6.mp4?1763663851"></video>
-                </div>
-                <div class="video-caption">
-                    **FLAMAID - "Safety has never been so scary"** <i>(Campaign)</i><br>
-                    Postproduction by [Toro] <a href="https://www.instagram.com/reel/DQXLliLjTFH/" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <img class="lazy-video" src="https://d2w9rnfcy7mm78.cloudfront.net/41812599/original_3728e7f9f7dbcaac631390fa9ca062bf.png" alt="RALY - Velvet project image"></img>
-                </div>
-                <div class="video-caption">
-                    **RALY - "Velvet"** <i>(Project)</i><br>
-                    Postproduction by [Toro] <a href="https://youtu.be/placeholder" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block postproduction">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41813186/249a2e287e8e5dcbbf0b661bada65c6a.mp4?1765805921"></video>
-                </div>
-                <div class="video-caption">
-                    **OSCILOSCOPE"** <i>(Videoart)</i><br>
-                    Created by [Toro] <a href="https://www.instagram.com/p/DR44n5rCMTa/?img_index=1" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block graphic">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41258261/f5678a5a23c66ddc1e5fb74289896630.mp4?1763663881"></video>
-                </div>
-                <div class="video-caption">
-                    **SQUID - Cro-Magnon Man** <i>(Graphic)</i><br>
-                    Graphic by [Toro] <a href="https://youtu.be/Eb3zur0WewU?si=7VpN0ezsDPHI-qxk" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block graphic">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41812637/2833fd2efd6264ab675c6bd4525d3eee.mp4?1765803017"></video>
-                </div>
-                <div class="video-caption">
-                    **CALIFATO ¾ & ÁNGELES TOLEDANO - "Romanze 恋愛小説"** <i>(Graphic)</i><br>
-                    Graphic by [Toro] <a href="https://youtu.be/mL-IQ376gMI?si=icFjNZpEbXxi2Y6F" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block graphic">
-                <div class="video-container">
-                     <img class="lazy-video" src="https://d2w9rnfcy7mm78.cloudfront.net/41813888/original_140fc8d9a18218325c00568e544b0f74.png?1765808205?bc=0" alt="Pa Enamorar"></img>
-                </div>
-                <div class="video-caption">
-                    **MARIA ARNAL - "Pellizco"** <i>(Graphic)</i><br>
-                    Graphic by [Toro] <a href="https://youtu.be/r3GAghAaR1k?si=-FxhfisA1-H-zjnd" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block graphic">
-                <div class="video-container">
-                     <img class="lazy-video" src="https://d2w9rnfcy7mm78.cloudfront.net/41812656/original_e1532e1a520252f643c59780e44840bb.png?1765803159?bc=0" alt="Pa Enamorar"></img>
-                </div>
-                <div class="video-caption">
-                    **LA CENDEJAS - "Pa Enamorar"** <i>(Graphic)</i><br>
-                    Graphic by [Toro] <a href="https://youtu.be/9aXKxM75NNA?si=qNT-POKRrOVQ1jYq" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block graphic">
-                <div class="video-container">
-                     <img class="lazy-video" src="https://d2w9rnfcy7mm78.cloudfront.net/41812705/original_929cced50c51f459526c492fb36c23c9.png?1765803425?bc=0" alt="Other - Graphic"></img> 
-                </div>
-                <div class="video-caption">
-                    **Other graphic pieces** <i>(Graphic)</i><br>
-                    Graphic by [Toro] <a href="https://www.instagram.com/stories/highlights/17845542314242853/" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block film">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41813336/f6d4834845d90d5a74d93a529a132cb0.mp4?1765806472"></video>
-                </div>
-                <div class="video-caption">
-                    **GNG.LA - Las Vegas"** <i>(Social)</i><br>
-                    Film by [Toro] <a href="https://www.instagram.com/p/DQKZxI7AuQA/" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block film">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41812776/a9b1c68d0f50eea1616b0478e0ac6af9.mp4?1765803757"></video>
-                </div>
-                <div class="video-caption">
-                    **ZALANDO - "Sentirte bien te queda bien"** <i>(Social)</i><br>
-                    Film by [CANADA] <a href="https://youtube.com/shorts/7KV1HAnhqfQ?si=RQNVn3UuWzcllNIm" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block film">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41812788/c2919ca36ff7189794ff5baf9f4de3af.mp4?1765803833"></video>
-                </div>
-                <div class="video-caption">
-                    **CAROLINA HERRERA - "Stallion Leather"** <i>(BTS)</i><br>
-                    Film by [Atómico!] <a href="https://www.tiktok.com/@carolinaherreraofficial/video/7474980519516605728" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-            <div class="video-block film">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/43882536/b97e839d7789a0ce264a89ee4590cd7e.mp4?1771945224"></video>
-                </div>
-                <div class="video-caption">
-                    **Adolfo Domínguez - "ADN"** <i>(Social)</i><br>
-                    Film by [Toro]
-                </div>
-            </div>
-
-            <div class="video-block film">
-                <div class="video-container">
-                    <video class="lazy-video" loop muted playsinline preload="none" data-src="https://attachments.are.na/41813441/f33ae06c18258c241f18608bcadc7699.mp4?1765806698"></video>
-                </div>
-                <div class="video-caption">
-                    **Alicia Vogel & Marc Giró - Arco** <i>(Social)</i><br>
-                    Film by [Atómico!] <a href="https://galeriamayoral.com/news/99-el-pajaro-esta-en-el-nido-alicia-vogel/" target="_blank">[watch]</a>
-                </div>
-            </div>
-
-        </div>
+<header>
+  <a class="brand" href="./"><img src="assets/Ten-Gallon-Hat-icon.png" alt="">toro bravo</a>
+  <div class="m"><a href="works.html" class="cur">Works</a></div>
+  <div class="m" data-menu>
+    <button>About</button>
+    <div class="dd">
+      <div class="ttl">About</div>
+      <p>Mateo (b. 2002) is a film director based in Barcelona.</p>
+      <p>Also postproduction, vfx &amp; 3D artist, specialized in mixing multiformat, playing with artificially flawed imagery and pursuing beauty by pushing boundaries; experimenting with digital tools, 3D and post-production.</p>
+      <p>Making the impossible possible.</p>
     </div>
+  </div>
+  <div class="m" data-menu>
+    <button>Contact</button>
+    <div class="dd">
+      <a href="https://www.instagram.com/toro.bm" target="_blank" rel="noopener">solo instagram <span class="k">@toro.bm</span></a>
+      <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">dupla instagram <span class="k">@_.atomico</span></a>
+      <a href="mailto:mbm.bravomir@gmail.com">mail <span class="k">mbm.bravomir@gmail.com</span></a>
+      <a href="https://soundcloud.com/toromekaniko/sets/on-the-fringe-of-the-spine" target="_blank" rel="noopener">toro mekaniko <span class="k">♬ soundcloud</span></a>
+    </div>
+  </div>
+  <div class="m"><a href="https://attomico.github.io" target="_blank" rel="noopener">Atómico!</a></div>
+  <div class="tag">director &amp; postproduction / vfx / 3d artist · ½ of <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">@_.atomico</a></div>
+</header>
+<main>
+  <div class="list" id="list">
+    <div class="head" style="width:100%">
+      <div class="idx top">INDEX</div>
+      <div class="bar">TORO BRAVO / WORKS</div>
+      <div class="idx">[00]</div>
+    </div>
+  </div>
+  <div class="side" id="side">
+    <div id="player">
+      <video playsinline loop muted preload="none"></video>
+      <div class="snd"></div>
+      <div class="cap"><span class="t"></span><div class="s"></div></div>
+    </div>
+  </div>
+</main>
+<script>
+  const menus=[...document.querySelectorAll('[data-menu]')];
+  menus.forEach(m=>m.querySelector('button').addEventListener('click',e=>{
+    e.stopPropagation(); const o=m.classList.contains('open') && Date.now()-(m._hov||0)>350;
+    menus.forEach(x=>x.classList.remove('open')); if(!o) m.classList.add('open');
+  }));
+  menus.forEach(m=>m.querySelector('button').addEventListener('mouseenter',()=>{
+    if(menus.some(x=>x.classList.contains('open')) && !m.classList.contains('open')){menus.forEach(x=>x.classList.remove('open'));m.classList.add('open');m._hov=Date.now();}
+  }));
+  document.addEventListener('click',e=>{ if(!e.target.closest('.dd')) menus.forEach(x=>x.classList.remove('open')); });
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
+const WORKS = [{"cat": "director", "title": "FCB x NIKE - \"Third Kit\"", "type": "Campaign", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/51271269/50437eb0d3f881539f435ea7477edb8a.mp4?1791751999", "link": "https://www.instagram.com/p/Db7pM_Aunew/"}, {"cat": "director", "title": "CUPRA - \"OWN THE WHEEL\"", "type": "Campaign", "credit": "Directed by [Toro], Agency (Fuego Camina Conmigo), Production Company (CANADA)", "video": "https://attachments.are.na/43706515/54565c766d1da3d54bcfd38781b0e14e.mp4?1771405668", "link": "https://www.instagram.com/p/DUsyBKmCCC2/?img_index=1"}, {"cat": "director", "title": "A.CHAL x HIGHXTAR", "type": "Editorial", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53355175/177c2082a74107d4962a61523322b3d6.mp4?1795778857", "link": "https://attachments.are.na/53355175/177c2082a74107d4962a61523322b3d6.mp4?1795778857"}, {"cat": "director", "title": "\"WHEN YOU FEEL IT.\"", "type": "Editorial", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53383273/8a1222ea6c6ec46940266cc8b65b637d.mp4?1795806786", "link": "https://www.instagram.com/p/DYzLpy0CsIh/?img_index=1"}, {"cat": "director", "title": "GNG - \"Mesh Drop\"", "type": "Campaign", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53355444/24a6cb27d226adf8d52cae597d548c28.mp4?1795779217", "link": "https://www.instagram.com/p/DcmDyRTiLZX/?img_index=1"}, {"cat": "director", "title": "CARLOS DE JACOBA & CIUTAT - \"Perfume de Manzana\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53886779/b6fefa672de50cbb2bcf191d48df1e4f.mp4?1796467849", "link": "https://www.youtube.com/watch?v=qAX0PYNUg2I"}, {"cat": "postproduction", "title": "ROSALIA \"LUX\" - Listening Parties", "type": "Event Visuals", "credit": "Postproduction by [CANADA]", "video": "https://attachments.are.na/41581838/be496db8c09f203224a338c16159b7b7.mp4?1764883379", "link": "https://www.instagram.com/p/DQw74XSCP9j/?img_index=1"}, {"cat": "director", "title": "LUCHO RK - \"Retrica\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/51271121/ef6abad78be1bd200ec59ff080e9cfdb.mp4?1791751756", "link": "https://www.youtube.com/watch?v=B1-YKd0_BH4"}, {"cat": "director", "title": "\"HORSES\"", "type": "Music Video / Film", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53383360/ff6eec74c2ea83bb829365d8eed6f85a.mp4?1795807092", "link": "https://www.instagram.com/p/Dd9jonMq3M_/"}, {"cat": "director", "title": "NAIARA - \"Celos\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/46149927/d80402d3206d170bf42eaedee1529b82.mp4?1778773460", "link": "https://www.youtube.com/watch?v=JEyW7KX_SWM"}, {"cat": "director", "title": "\"VACATION\"", "type": "Video Art", "credit": "Directed & Postproduction by [Toro]", "video": "https://attachments.are.na/47377061/18c5b93f1712b2eb2b00504863c0713c.mp4?1782669332", "link": "https://www.instagram.com/p/DZ8BFJojkTi/?img_index=1"}, {"cat": "director", "title": "HYENNAS", "type": "Video Art", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41258307/126a0fc66f7b1b2e00d712042e168976.mp4?1763664013", "link": "https://www.instagram.com/p/DHmBNZ_ISKi/?img_index=1"}, {"cat": "director", "title": "TORO MEKANIKO - \"No Me Gusta Como me miras Ni Como Te Mueves\"", "type": "MV", "credit": "Directed by [Toro]", "video": "https://attachments.are.na/41581566/01a67e2539b0732918fe6b6b498d7fbe.mp4?1764882604", "link": "https://www.instagram.com/p/DPjq1quCPo5/?img_index=1"}, {"cat": "director", "title": "CORA NOVOA - \"No Faith, No Fear\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41258875/20f1de0d81350a5df9a64fbf05a82bad.mp4?1763665851", "link": "https://youtu.be/Rw54TqiWgdY?si=srW65vj23kOCGDTf"}, {"cat": "director", "title": "CORA NOVOA - \"Todo X Ti\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41258880/fa2fde860409be2ce33102d47bb4dd38.mp4?1763665856", "link": "https://youtu.be/r5NWRnzcXAg?si=qrOVXA1UfZtXZUIP"}, {"cat": "director", "title": "JÄGERMUSIC - Roster 2026", "type": "Video Announcement", "credit": "Directed & Post by [Toro], Agency (Gallery Studios)", "video": "https://attachments.are.na/43706429/d4aebbf201f59786180c1377b50dd0bd.mp4?1771405128", "link": "https://www.instagram.com/p/DUlbZmziCP8/?img_index=1"}, {"cat": "director", "title": "TRIQUELL - Paco Deluxe \"Visualizers\"", "type": "Visualizers", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41581519/9c48afdbd11f681d9327d18226782616.mov?1764882312", "link": "https://youtu.be/Pryo1J6wNdE?si=B3rXKpd8Erh4cXpo"}, {"cat": "director", "title": "MARIA RODÉS - Malo", "type": "Visualizer", "credit": "Directed by [Toro]", "video": "https://attachments.are.na/41258922/c6067fc1c16d9a806467651b4da77ccd.mp4?1763665935", "link": "https://youtu.be/Ufc0dooTf2o?si=BS_C5Hu38129Sq45"}, {"cat": "postproduction", "title": "AUDI x The Clueless AI - \"The Face of Technology\"", "type": "Campaign", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41581732/1d87def39b892c500a83f3e3aa9e1848.mov?1764883121", "link": "https://www.instagram.com/reel/DCUuMqEqMIP/"}, {"cat": "postproduction", "title": "\"SIPS by PEPSI\" - GALLERY SESIONS", "type": "Campaign", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41812146/a2f7a161ecd0178fcfa77c12b4afefbe.mp4?1765800310", "link": "https://www.youtube.com/watch?v=OjiHlcWR2hk"}, {"cat": "postproduction", "title": "MONACO \"L'enfant\" - Fashion Film", "type": "Fashion Film", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41812391/f9f18f95c840a295580f4c41ad3c8d69.mp4?1765801763", "link": "https://youtu.be/lXJZlR1dVpk?si=J5R9Xdq2Usk7XqY7"}, {"cat": "postproduction", "title": "VEN'NUS x MUSHKA - \"No Existiran\"", "type": "Music Video", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41582008/648748faf4bc205c43d9ad81cf9b2bbf.mp4?1764883940", "link": "https://youtu.be/7uaEwBDyUIo?si=bH2EIFwmQS3DyZMr"}, {"cat": "postproduction", "title": "FLAMAID - \"Safety has never been so scary\"", "type": "Campaign", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41258250/0cbd36c371f88cb56146e5bec2408ba6.mp4?1763663851", "link": "https://www.instagram.com/reel/DQXLliLjTFH/"}, {"cat": "postproduction", "title": "RALY - \"Velvet\"", "type": "Project", "credit": "Postproduction by [Toro]", "video": null, "link": null}, {"cat": "postproduction", "title": "OSCILOSCOPE", "type": "Videoart", "credit": "Created by [Toro]", "video": "https://attachments.are.na/41813186/249a2e287e8e5dcbbf0b661bada65c6a.mp4?1765805921", "link": "https://www.instagram.com/p/DR44n5rCMTa/?img_index=1"}, {"cat": "graphic", "title": "SQUID - Cro-Magnon Man", "type": "Graphic", "credit": "Graphic by [Toro]", "video": "https://attachments.are.na/41258261/f5678a5a23c66ddc1e5fb74289896630.mp4?1763663881", "link": "https://youtu.be/Eb3zur0WewU?si=7VpN0ezsDPHI-qxk"}, {"cat": "graphic", "title": "CALIFATO ¾ & ÁNGELES TOLEDANO - \"Romanze 恋愛小説\"", "type": "Graphic", "credit": "Graphic by [Toro]", "video": "https://attachments.are.na/41812637/2833fd2efd6264ab675c6bd4525d3eee.mp4?1765803017", "link": "https://youtu.be/mL-IQ376gMI?si=icFjNZpEbXxi2Y6F"}, {"cat": "graphic", "title": "MARIA ARNAL - \"Pellizco\"", "type": "Graphic", "credit": "Graphic by [Toro]", "video": null, "link": "https://youtu.be/r3GAghAaR1k?si=-FxhfisA1-H-zjnd"}, {"cat": "graphic", "title": "LA CENDEJAS - \"Pa Enamorar\"", "type": "Graphic", "credit": "Graphic by [Toro]", "video": null, "link": "https://youtu.be/9aXKxM75NNA?si=qNT-POKRrOVQ1jYq"}, {"cat": "graphic", "title": "Other graphic pieces", "type": "Graphic", "credit": "Graphic by [Toro]", "video": null, "link": "https://www.instagram.com/stories/highlights/17845542314242853/"}, {"cat": "film", "title": "GNG.LA - Las Vegas", "type": "Social", "credit": "Film by [Toro]", "video": "https://attachments.are.na/41813336/f6d4834845d90d5a74d93a529a132cb0.mp4?1765806472", "link": "https://www.instagram.com/p/DQKZxI7AuQA/"}, {"cat": "film", "title": "ZALANDO - \"Sentirte bien te queda bien\"", "type": "Social", "credit": "Film by [CANADA]", "video": "https://attachments.are.na/41812776/a9b1c68d0f50eea1616b0478e0ac6af9.mp4?1765803757", "link": "https://youtube.com/shorts/7KV1HAnhqfQ?si=RQNVn3UuWzcllNIm"}, {"cat": "film", "title": "CAROLINA HERRERA - \"Stallion Leather\"", "type": "BTS", "credit": "Film by [Atómico!]", "video": "https://attachments.are.na/41812788/c2919ca36ff7189794ff5baf9f4de3af.mp4?1765803833", "link": "https://www.tiktok.com/@carolinaherreraofficial/video/7474980519516605728"}, {"cat": "film", "title": "Adolfo Domínguez - \"ADN\"", "type": "Social", "credit": "Film by [Toro]", "video": "https://attachments.are.na/43882536/b97e839d7789a0ce264a89ee4590cd7e.mp4?1771945224", "link": null}, {"cat": "film", "title": "Alicia Vogel & Marc Giró - Arco", "type": "Social", "credit": "Film by [Atómico!]", "video": "https://attachments.are.na/41813441/f33ae06c18258c241f18608bcadc7699.mp4?1765806698", "link": "https://galeriamayoral.com/news/99-el-pajaro-esta-en-el-nido-alicia-vogel/"}, {"cat": "graphic", "title": "Over here", "type": "Archive", "credit": "More graphic work", "video": null, "link": "graphic.html"}];
+const CATS = [['director','Director'],['postproduction','Postproduction'],['graphic','Graphic'],['film','Film']];
+const list = document.getElementById('list'), side = document.getElementById('side');
+const player = document.getElementById('player'), vid = player.querySelector('video');
+const capT = player.querySelector('.t'), capS = player.querySelector('.s'), snd = player.querySelector('.snd');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2, '0');
 
-            const body = document.body;
-            const invertButton = document.getElementById('invertButton');
-            const filterLinks = document.querySelectorAll('.filter-link');
-            const videoBlocks = document.querySelectorAll('.video-block');
+CATS.forEach(([key, name], ci) => {
+  const its = WORKS.filter(w => w.cat === key); if (!its.length) return;
+  const c = document.createElement('div'); c.className = 'cat';
+  c.innerHTML = `<div class="bar">${name}</div><div class="idx">[${pad(ci + 1)}] · ${its.length} projects</div>`;
+  list.appendChild(c);
+  its.forEach((w, i) => {
+    const p = document.createElement('div'); p.className = 'p'; p.tabIndex = 0;
+    p.innerHTML = `<div class="bar" title="${esc(w.title)}">${esc(w.title)}</div><div class="idx">[${pad(ci + 1)}.${pad(i + 1)}] ${esc(w.type)}</div>`;
+    p.addEventListener('click', () => toggle(p, w));
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(p, w); } });
+    list.appendChild(p);
+  });
+});
 
-            // ── INVERT BUTTON ──────────────────────────────────────────
-            invertButton.addEventListener('click', function () {
-                body.classList.toggle('invert-mode');
-            });
-
-            // ── LAZY LOADING ───────────────────────────────────────────
-            // Guarda las fuentes pendientes de cargar
-            const pendingVideos = new Map();
-
-            document.querySelectorAll('video.lazy-video[data-src]').forEach(video => {
-                pendingVideos.set(video, video.getAttribute('data-src'));
-            });
-
-            function loadVideo(video) {
-                if (!pendingVideos.has(video)) return; // ya cargado
-                const src = pendingVideos.get(video);
-                pendingVideos.delete(video);
-                video.src = src;
-                video.load();
-                video.play().catch(() => {});
-            }
-
-            // IntersectionObserver observa los .video-block completos
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const block = entry.target;
-                    const video = block.querySelector('video.lazy-video');
-
-                    if (entry.isIntersecting) {
-                        if (video) {
-                            if (pendingVideos.has(video)) {
-                                loadVideo(video);
-                            } else if (video.src && video.readyState >= 2) {
-                                video.play().catch(() => {});
-                            }
-                        }
-                    } else {
-                        // Pausa al salir del viewport para ahorrar recursos
-                        if (video && video.src && !video.paused) {
-                            video.pause();
-                        }
-                    }
-                });
-            }, {
-                rootMargin: '300px 0px',
-                threshold: 0.01
-            });
-
-            videoBlocks.forEach(block => observer.observe(block));
-
-            // ── FILTROS ────────────────────────────────────────────────
-            filterLinks.forEach(link => {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const filterType = this.getAttribute('data-type');
-
-                    filterLinks.forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-
-                    videoBlocks.forEach(block => {
-                        const isVisible = filterType === 'all' || block.classList.contains(filterType);
-
-                        if (isVisible) {
-                            block.classList.remove('hidden');
-
-                            // Re-observar tras mostrar (display:none rompía el observer)
-                            observer.unobserve(block);
-                            observer.observe(block);
-
-                            // Si ya está en viewport, cargar/reproducir directamente
-                            const rect = block.getBoundingClientRect();
-                            const inViewport = rect.top < window.innerHeight + 300 && rect.bottom > -300;
-                            if (inViewport) {
-                                const video = block.querySelector('video.lazy-video');
-                                if (video) {
-                                    if (pendingVideos.has(video)) {
-                                        loadVideo(video);
-                                    } else if (video.src && video.readyState >= 2) {
-                                        video.play().catch(() => {});
-                                    }
-                                }
-                            }
-                        } else {
-                            // Pausa antes de ocultar
-                            const video = block.querySelector('video.lazy-video');
-                            if (video && video.src) video.pause();
-                            block.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-
-        });
-    </script>
-
+const mob = () => matchMedia('(max-width:760px)').matches;
+let cur = null;
+function close() {
+  if (cur) cur.classList.remove('on'); cur = null;
+  vid.pause(); vid.removeAttribute('src'); vid.load(); player.classList.remove('show');
+}
+function toggle(p, w) {
+  if (cur === p) { close(); return; }
+  if (cur) cur.classList.remove('on');
+  cur = p; p.classList.add('on');
+  capT.textContent = w.title;
+  capS.innerHTML = `${esc(w.type)} / ${esc(w.credit)}` + (w.link ? ` <a href="${esc(w.link)}" target="${w.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener">[watch]</a>` : '');
+  if (w.video) {
+    vid.style.display = 'block'; snd.style.display = 'block';
+    vid.muted = true; snd.textContent = 'click video for sound';
+    vid.src = w.video; vid.play().catch(() => {});
+  } else {
+    vid.pause(); vid.removeAttribute('src'); vid.load(); vid.style.display = 'none'; snd.style.display = 'none';
+  }
+  player.classList.add('show');
+  place();
+}
+function place() {
+  if (!cur) return;
+  if (mob()) { cur.after(player); return; }
+  if (player.parentNode !== side) side.appendChild(player);
+  // line the player up with the selected name, but keep it on screen
+  const sideTop = side.getBoundingClientRect().top + scrollY;
+  const barTop = cur.getBoundingClientRect().top + scrollY;
+  let top = barTop - sideTop;
+  const h = player.offsetHeight || 300, viewBottom = scrollY + innerHeight - 20;
+  if (barTop + h > viewBottom) top = Math.max(viewBottom - h - sideTop, barTop - sideTop - h + cur.offsetHeight);
+  player.style.top = Math.max(0, top) + 'px';
+}
+vid.addEventListener('loadedmetadata', place);
+vid.addEventListener('click', () => { vid.muted = !vid.muted; snd.textContent = vid.muted ? 'click video for sound' : 'click video to mute'; });
+addEventListener('resize', place);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
 </body>
 </html>
