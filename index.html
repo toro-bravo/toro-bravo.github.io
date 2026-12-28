@@ -7,7 +7,7 @@
 <meta name="keywords" content="filmmaker, vfx artist, postproduccion, 3d artist, barcelona, toro bravo, atomico, film director, portfolio, multiformato, video experimental">
 <meta name="description" content="Toro Bravo, director & postproduction / vfx / 3d artist, Barcelona. ½ of Atómico!">
 <link rel="icon" href="assets/Ten-Gallon-Hat-icon.png">
-<link rel="preload" href="assets/baby.glb" as="fetch" crossorigin>
+<link rel="preload" href="baby.glb" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -158,7 +158,7 @@ let eyes = [], center = new THREE.Vector3(), size = new THREE.Vector3(), eyeMid 
 let ready = false, frontX = 0;
 
 const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
-new GLTFLoader().setDRACOLoader(draco).load('assets/baby.glb', (g) => {
+new GLTFLoader().setDRACOLoader(draco).load('baby.glb', (g) => {
   const root = g.scene;
   let tris = 0;
   root.traverse(o => { if (o.isMesh) { o.material = solid; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
