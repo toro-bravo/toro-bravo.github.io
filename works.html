@@ -7,10 +7,10 @@
 <link rel="icon" href="assets/Ten-Gallon-Hat-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;background:#fff;color:#000;
+  html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;
     font:12px/1.4 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   .m > a.cur{background:#000;color:#fff}
@@ -35,43 +35,47 @@
   .dd p{margin:4px 8px;max-width:300px;white-space:normal}
   .dd .ttl{color:#888;padding:2px 8px 4px;font-size:11px}
 
-  :root{--ink:#2b2b2b;--pale:#ececf0;--yel:#ffcb4c;--mono:'Courier Prime','Courier New',Courier,monospace}
-  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:56px 3vw 30vh}
-  .list{display:flex;flex-direction:column;align-items:center;min-width:0}
-  html,body{overflow-x:hidden}
-  .bar,.idx{width:100%;text-align:center;font-family:var(--mono);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar{background:var(--ink);color:#fff;font-size:clamp(15px,1.55vw,22px);letter-spacing:.05em;padding:.32em 1em .28em}
-  .idx{background:var(--pale);color:#555;font-size:12px;letter-spacing:.06em;padding:3px 1em 2px}
-  .head{margin-bottom:28px}
-  .head .idx.top{font-size:clamp(14px,1.3vw,18px);color:#000;padding:.35em 1em .3em}
-  .cat{width:100%;margin:26px 0 10px}
-  .cat .bar{font-size:clamp(16px,1.8vw,26px)}
-  .p{width:82%;cursor:pointer;margin-top:6px}
-  .p .bar{transition:background .12s}
-  .p:hover .bar{background:#000}
-  .p.on .bar{background:var(--yel);color:#000}
-  .p.on .idx{background:#fff3cf;color:#000}
-  .side{position:relative}
-  #player{position:absolute;left:0;right:0;display:none}
-  #player.show{display:block}
-  #player video{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000;cursor:pointer}
-  #player .cap{font-family:var(--mono);font-size:13px;line-height:1.4;padding:8px 0 0}
-  #player .cap .t{background:var(--yel);padding:2px 6px;text-transform:uppercase;letter-spacing:.04em}
-  #player .cap .s{color:#555;margin-top:6px}
-  #player .cap a{text-decoration:underline}
-  #player .snd{font-family:var(--mono);font-size:11px;color:#777;margin-top:4px}
+  :root{--cy:#ffffff;--ye:#ffc94d;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--big:60vw}
+  #cols{position:fixed;top:26px;left:0;right:0;bottom:0;display:flex}
+  .col{position:relative;flex:0 0 20vw;width:20vw;overflow:hidden;border-right:1px solid #000;
+       transition:flex-basis .55s cubic-bezier(.7,0,.2,1), width .55s cubic-bezier(.7,0,.2,1)}
+  .col:last-child{border-right:0}
+  .col.big{flex-basis:var(--big);width:var(--big);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .col.big::-webkit-scrollbar{display:none}
+  .inner{width:var(--big);transform-origin:0 0;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+  .band{font-family:var(--mono);font-size:18px;line-height:1.28;padding:4px 10px 5px;letter-spacing:.005em}
+  .band i{font-style:italic}
+  .band .tab{display:inline-block;min-width:9.2em}
+  .chead{background:var(--cy);border-top:0;position:sticky;top:0;z-index:2;border-bottom:1px solid #000}
+  .item .band{background:var(--ye);border-top:1px solid #000;border-bottom:1px solid #000}
+  .item .band .cr{display:block}
+  .item video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#111;
+       filter:grayscale(1) contrast(1.15);transition:filter .3s}
+  .item:hover video{filter:none}
+  .item{cursor:zoom-in}
+  .item.open{cursor:pointer}
+  .item video{transition:height .55s cubic-bezier(.7,0,.2,1)}
+  .item.open video{aspect-ratio:auto;height:calc(100vh - 26px - var(--hh,40px) - var(--bh,60px));object-fit:contain;filter:none;background:#000}
+  .item.open[data-link]:hover .band{background:#000;color:var(--ye)}
+  .foot{font-family:var(--mono);font-size:14px;padding:14px 10px 18px;text-align:center}
   @media (max-width:760px){
+    :root{--big:76vw}
+    .col{flex-basis:12vw;width:12vw}
+    .band{font-size:14px}
     .tag{display:none}
     .dd{position:fixed;left:6px;right:6px;top:28px;min-width:0}
-    main{grid-template-columns:minmax(0,1fr);padding:44px 12px 20vh}
-    .side{display:none}
-    .p{width:100%}
-    #player{position:static;margin:8px 0 14px;width:100%}
-    .bar{font-size:15px}
   }
+
+  /* blur + sharpen on type, like the 3D head */
+  .band, header, .dd, .foot, #data{filter:url(#crunch)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crunch" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="b1"/>
+  <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="b3"/>
+  <feComposite in="b1" in2="b3" operator="arithmetic" k1="0" k2="3.6" k3="-2.6" k4="0"/>
+</filter></svg>
 <header>
   <a class="brand" href="./"><img src="assets/Ten-Gallon-Hat-icon.png" alt="">toro bravo</a>
   <div class="m"><a href="works.html" class="cur">Works</a></div>
@@ -96,22 +100,7 @@
   <div class="m"><a href="https://attomico.github.io" target="_blank" rel="noopener">Atómico!</a></div>
   <div class="tag">director &amp; postproduction / vfx / 3d artist · ½ of <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">@_.atomico</a></div>
 </header>
-<main>
-  <div class="list" id="list">
-    <div class="head" style="width:100%">
-      <div class="idx top">INDEX</div>
-      <div class="bar">TORO BRAVO / WORKS</div>
-      <div class="idx">[00]</div>
-    </div>
-  </div>
-  <div class="side" id="side">
-    <div id="player">
-      <video playsinline loop muted preload="none"></video>
-      <div class="snd"></div>
-      <div class="cap"><span class="t"></span><div class="s"></div></div>
-    </div>
-  </div>
-</main>
+<div id="cols"></div>
 <script>
   const menus=[...document.querySelectorAll('[data-menu]')];
   menus.forEach(m=>m.querySelector('button').addEventListener('click',e=>{
@@ -124,65 +113,75 @@
   document.addEventListener('click',e=>{ if(!e.target.closest('.dd')) menus.forEach(x=>x.classList.remove('open')); });
 
 const WORKS = [{"cat": "director", "title": "FCB x NIKE - \"Third Kit\"", "type": "Campaign", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/51271269/50437eb0d3f881539f435ea7477edb8a.mp4?1791751999", "link": "https://www.instagram.com/p/Db7pM_Aunew/"}, {"cat": "director", "title": "CUPRA - \"OWN THE WHEEL\"", "type": "Campaign", "credit": "Directed by [Toro], Agency (Fuego Camina Conmigo), Production Company (CANADA)", "video": "https://attachments.are.na/43706515/54565c766d1da3d54bcfd38781b0e14e.mp4?1771405668", "link": "https://www.instagram.com/p/DUsyBKmCCC2/?img_index=1"}, {"cat": "director", "title": "A.CHAL x HIGHXTAR", "type": "Editorial", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53355175/177c2082a74107d4962a61523322b3d6.mp4?1795778857", "link": "https://attachments.are.na/53355175/177c2082a74107d4962a61523322b3d6.mp4?1795778857"}, {"cat": "director", "title": "\"WHEN YOU FEEL IT.\"", "type": "Editorial", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53383273/8a1222ea6c6ec46940266cc8b65b637d.mp4?1795806786", "link": "https://www.instagram.com/p/DYzLpy0CsIh/?img_index=1"}, {"cat": "director", "title": "GNG - \"Mesh Drop\"", "type": "Campaign", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53355444/24a6cb27d226adf8d52cae597d548c28.mp4?1795779217", "link": "https://www.instagram.com/p/DcmDyRTiLZX/?img_index=1"}, {"cat": "director", "title": "CARLOS DE JACOBA & CIUTAT - \"Perfume de Manzana\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53886779/b6fefa672de50cbb2bcf191d48df1e4f.mp4?1796467849", "link": "https://www.youtube.com/watch?v=qAX0PYNUg2I"}, {"cat": "postproduction", "title": "ROSALIA \"LUX\" - Listening Parties", "type": "Event Visuals", "credit": "Postproduction by [CANADA]", "video": "https://attachments.are.na/41581838/be496db8c09f203224a338c16159b7b7.mp4?1764883379", "link": "https://www.instagram.com/p/DQw74XSCP9j/?img_index=1"}, {"cat": "director", "title": "LUCHO RK - \"Retrica\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/51271121/ef6abad78be1bd200ec59ff080e9cfdb.mp4?1791751756", "link": "https://www.youtube.com/watch?v=B1-YKd0_BH4"}, {"cat": "director", "title": "\"HORSES\"", "type": "Music Video / Film", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/53383360/ff6eec74c2ea83bb829365d8eed6f85a.mp4?1795807092", "link": "https://www.instagram.com/p/Dd9jonMq3M_/"}, {"cat": "director", "title": "NAIARA - \"Celos\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/46149927/d80402d3206d170bf42eaedee1529b82.mp4?1778773460", "link": "https://www.youtube.com/watch?v=JEyW7KX_SWM"}, {"cat": "director", "title": "\"VACATION\"", "type": "Video Art", "credit": "Directed & Postproduction by [Toro]", "video": "https://attachments.are.na/47377061/18c5b93f1712b2eb2b00504863c0713c.mp4?1782669332", "link": "https://www.instagram.com/p/DZ8BFJojkTi/?img_index=1"}, {"cat": "director", "title": "HYENNAS", "type": "Video Art", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41258307/126a0fc66f7b1b2e00d712042e168976.mp4?1763664013", "link": "https://www.instagram.com/p/DHmBNZ_ISKi/?img_index=1"}, {"cat": "director", "title": "TORO MEKANIKO - \"No Me Gusta Como me miras Ni Como Te Mueves\"", "type": "MV", "credit": "Directed by [Toro]", "video": "https://attachments.are.na/41581566/01a67e2539b0732918fe6b6b498d7fbe.mp4?1764882604", "link": "https://www.instagram.com/p/DPjq1quCPo5/?img_index=1"}, {"cat": "director", "title": "CORA NOVOA - \"No Faith, No Fear\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41258875/20f1de0d81350a5df9a64fbf05a82bad.mp4?1763665851", "link": "https://youtu.be/Rw54TqiWgdY?si=srW65vj23kOCGDTf"}, {"cat": "director", "title": "CORA NOVOA - \"Todo X Ti\"", "type": "Music Video", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41258880/fa2fde860409be2ce33102d47bb4dd38.mp4?1763665856", "link": "https://youtu.be/r5NWRnzcXAg?si=qrOVXA1UfZtXZUIP"}, {"cat": "director", "title": "JÄGERMUSIC - Roster 2026", "type": "Video Announcement", "credit": "Directed & Post by [Toro], Agency (Gallery Studios)", "video": "https://attachments.are.na/43706429/d4aebbf201f59786180c1377b50dd0bd.mp4?1771405128", "link": "https://www.instagram.com/p/DUlbZmziCP8/?img_index=1"}, {"cat": "director", "title": "TRIQUELL - Paco Deluxe \"Visualizers\"", "type": "Visualizers", "credit": "Directed by [Atómico!]", "video": "https://attachments.are.na/41581519/9c48afdbd11f681d9327d18226782616.mov?1764882312", "link": "https://youtu.be/Pryo1J6wNdE?si=B3rXKpd8Erh4cXpo"}, {"cat": "director", "title": "MARIA RODÉS - Malo", "type": "Visualizer", "credit": "Directed by [Toro]", "video": "https://attachments.are.na/41258922/c6067fc1c16d9a806467651b4da77ccd.mp4?1763665935", "link": "https://youtu.be/Ufc0dooTf2o?si=BS_C5Hu38129Sq45"}, {"cat": "postproduction", "title": "AUDI x The Clueless AI - \"The Face of Technology\"", "type": "Campaign", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41581732/1d87def39b892c500a83f3e3aa9e1848.mov?1764883121", "link": "https://www.instagram.com/reel/DCUuMqEqMIP/"}, {"cat": "postproduction", "title": "\"SIPS by PEPSI\" - GALLERY SESIONS", "type": "Campaign", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41812146/a2f7a161ecd0178fcfa77c12b4afefbe.mp4?1765800310", "link": "https://www.youtube.com/watch?v=OjiHlcWR2hk"}, {"cat": "postproduction", "title": "MONACO \"L'enfant\" - Fashion Film", "type": "Fashion Film", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41812391/f9f18f95c840a295580f4c41ad3c8d69.mp4?1765801763", "link": "https://youtu.be/lXJZlR1dVpk?si=J5R9Xdq2Usk7XqY7"}, {"cat": "postproduction", "title": "VEN'NUS x MUSHKA - \"No Existiran\"", "type": "Music Video", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41582008/648748faf4bc205c43d9ad81cf9b2bbf.mp4?1764883940", "link": "https://youtu.be/7uaEwBDyUIo?si=bH2EIFwmQS3DyZMr"}, {"cat": "postproduction", "title": "FLAMAID - \"Safety has never been so scary\"", "type": "Campaign", "credit": "Postproduction by [Toro]", "video": "https://attachments.are.na/41258250/0cbd36c371f88cb56146e5bec2408ba6.mp4?1763663851", "link": "https://www.instagram.com/reel/DQXLliLjTFH/"}, {"cat": "postproduction", "title": "RALY - \"Velvet\"", "type": "Project", "credit": "Postproduction by [Toro]", "video": null, "link": null}, {"cat": "postproduction", "title": "OSCILOSCOPE", "type": "Videoart", "credit": "Created by [Toro]", "video": "https://attachments.are.na/41813186/249a2e287e8e5dcbbf0b661bada65c6a.mp4?1765805921", "link": "https://www.instagram.com/p/DR44n5rCMTa/?img_index=1"}, {"cat": "graphic", "title": "SQUID - Cro-Magnon Man", "type": "Graphic", "credit": "Graphic by [Toro]", "video": "https://attachments.are.na/41258261/f5678a5a23c66ddc1e5fb74289896630.mp4?1763663881", "link": "https://youtu.be/Eb3zur0WewU?si=7VpN0ezsDPHI-qxk"}, {"cat": "graphic", "title": "CALIFATO ¾ & ÁNGELES TOLEDANO - \"Romanze 恋愛小説\"", "type": "Graphic", "credit": "Graphic by [Toro]", "video": "https://attachments.are.na/41812637/2833fd2efd6264ab675c6bd4525d3eee.mp4?1765803017", "link": "https://youtu.be/mL-IQ376gMI?si=icFjNZpEbXxi2Y6F"}, {"cat": "graphic", "title": "MARIA ARNAL - \"Pellizco\"", "type": "Graphic", "credit": "Graphic by [Toro]", "video": null, "link": "https://youtu.be/r3GAghAaR1k?si=-FxhfisA1-H-zjnd"}, {"cat": "graphic", "title": "LA CENDEJAS - \"Pa Enamorar\"", "type": "Graphic", "credit": "Graphic by [Toro]", "video": null, "link": "https://youtu.be/9aXKxM75NNA?si=qNT-POKRrOVQ1jYq"}, {"cat": "graphic", "title": "Other graphic pieces", "type": "Graphic", "credit": "Graphic by [Toro]", "video": null, "link": "https://www.instagram.com/stories/highlights/17845542314242853/"}, {"cat": "film", "title": "GNG.LA - Las Vegas", "type": "Social", "credit": "Film by [Toro]", "video": "https://attachments.are.na/41813336/f6d4834845d90d5a74d93a529a132cb0.mp4?1765806472", "link": "https://www.instagram.com/p/DQKZxI7AuQA/"}, {"cat": "film", "title": "ZALANDO - \"Sentirte bien te queda bien\"", "type": "Social", "credit": "Film by [CANADA]", "video": "https://attachments.are.na/41812776/a9b1c68d0f50eea1616b0478e0ac6af9.mp4?1765803757", "link": "https://youtube.com/shorts/7KV1HAnhqfQ?si=RQNVn3UuWzcllNIm"}, {"cat": "film", "title": "CAROLINA HERRERA - \"Stallion Leather\"", "type": "BTS", "credit": "Film by [Atómico!]", "video": "https://attachments.are.na/41812788/c2919ca36ff7189794ff5baf9f4de3af.mp4?1765803833", "link": "https://www.tiktok.com/@carolinaherreraofficial/video/7474980519516605728"}, {"cat": "film", "title": "Adolfo Domínguez - \"ADN\"", "type": "Social", "credit": "Film by [Toro]", "video": "https://attachments.are.na/43882536/b97e839d7789a0ce264a89ee4590cd7e.mp4?1771945224", "link": null}, {"cat": "film", "title": "Alicia Vogel & Marc Giró - Arco", "type": "Social", "credit": "Film by [Atómico!]", "video": "https://attachments.are.na/41813441/f33ae06c18258c241f18608bcadc7699.mp4?1765806698", "link": "https://galeriamayoral.com/news/99-el-pajaro-esta-en-el-nido-alicia-vogel/"}, {"cat": "graphic", "title": "Over here", "type": "Archive", "credit": "More graphic work", "video": null, "link": "graphic.html"}];
-const CATS = [['director','Director'],['postproduction','Postproduction'],['graphic','Graphic'],['film','Film']];
-const list = document.getElementById('list'), side = document.getElementById('side');
-const player = document.getElementById('player'), vid = player.querySelector('video');
-const capT = player.querySelector('.t'), capS = player.querySelector('.s'), snd = player.querySelector('.snd');
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLS = [
+  { name: 'Director', cats: ['director'] },
+  { name: 'Postproduction', cats: ['postproduction'] },
+  { name: 'Graphic & Film', cats: ['graphic', 'film'] },
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad = n => String(n).padStart(2, '0');
+const wrap = document.getElementById('cols');
 
-CATS.forEach(([key, name], ci) => {
-  const its = WORKS.filter(w => w.cat === key); if (!its.length) return;
-  const c = document.createElement('div'); c.className = 'cat';
-  c.innerHTML = `<div class="bar">${name}</div><div class="idx">[${pad(ci + 1)}] · ${its.length} projects</div>`;
-  list.appendChild(c);
+COLS.forEach((c, ci) => {
+  const its = WORKS.filter(w => c.cats.includes(w.cat));
+  const col = document.createElement('section'); col.className = 'col';
+  const inner = document.createElement('div'); inner.className = 'inner';
+  inner.innerHTML = `<div class="band chead"><span class="tab">[${pad(ci + 1)}]</span>${esc(c.name.toUpperCase())}<br><i>${its.length} projects</i></div>`;
   its.forEach((w, i) => {
-    const p = document.createElement('div'); p.className = 'p'; p.tabIndex = 0;
-    p.innerHTML = `<div class="bar" title="${esc(w.title)}">${esc(w.title)}</div><div class="idx">[${pad(ci + 1)}.${pad(i + 1)}] ${esc(w.type)}</div>`;
-    p.addEventListener('click', () => toggle(p, w));
-    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(p, w); } });
-    list.appendChild(p);
+    const it = document.createElement('article'); it.className = 'item';
+    if (w.link) it.dataset.link = w.link;
+    it.innerHTML = `<div class="band"><i class="tab">${esc(w.type)}:</i>${esc(w.title)}<span class="cr">${esc(w.credit)}${w.link ? ' [watch]' : ''}</span></div>` +
+      (w.video ? `<video muted loop playsinline preload="metadata" data-src="${esc(w.video)}"></video>` : '');
+    it.addEventListener('click', () => {
+      if (!it.classList.contains('open')) { openItem(col, it); return; }   // 1st click: expand
+      if (w.link) window.open(w.link, w.link.startsWith('http') ? '_blank' : '_self', 'noopener');  // 2nd: link
+    });
+    inner.appendChild(it);
   });
+  inner.insertAdjacentHTML('beforeend', `<div class="foot">© TORO BRAVO ${new Date().getFullYear()}</div>`);
+  col.appendChild(inner); wrap.appendChild(col);
 });
 
-const mob = () => matchMedia('(max-width:760px)').matches;
-let cur = null;
-function close() {
-  if (cur) cur.classList.remove('on'); cur = null;
-  vid.pause(); vid.removeAttribute('src'); vid.load(); player.classList.remove('show');
+const cols = [...document.querySelectorAll('.col')];
+const mobQ = () => matchMedia('(max-width:760px)').matches;
+const BIG = (focus) => focus ? (mobQ() ? [90, 5] : [90, 5]) : (mobQ() ? [76, 12] : [60, 20]);
+let focused = null;
+function openItem(col, it) {
+  document.querySelectorAll('.item.open').forEach(x => x.classList.remove('open'));
+  it.classList.add('open'); focused = col;
+  const head = col.querySelector('.chead'), band = it.querySelector('.band');
+  col.style.setProperty('--hh', head.offsetHeight + 'px');
+  col.style.setProperty('--bh', band.offsetHeight + 'px');
+  setBig(col, true);
+  const v = it.querySelector('video'); if (v) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+  setTimeout(() => col.scrollTo({ top: it.offsetTop - head.offsetHeight, behavior: 'smooth' }), 560);
 }
-function toggle(p, w) {
-  if (cur === p) { close(); return; }
-  if (cur) cur.classList.remove('on');
-  cur = p; p.classList.add('on');
-  capT.textContent = w.title;
-  capS.innerHTML = `${esc(w.type)} / ${esc(w.credit)}` + (w.link ? ` <a href="${esc(w.link)}" target="${w.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener">[watch]</a>` : '');
-  if (w.video) {
-    vid.style.display = 'block'; snd.style.display = 'block';
-    vid.muted = true; snd.textContent = 'click video for sound';
-    vid.src = w.video; vid.play().catch(() => {});
-  } else {
-    vid.pause(); vid.removeAttribute('src'); vid.load(); vid.style.display = 'none'; snd.style.display = 'none';
-  }
-  player.classList.add('show');
-  place();
+function setBig(target, focus = false) {
+  if (!focus) { document.querySelectorAll('.item.open').forEach(x => x.classList.remove('open')); focused = null; }
+  const [b, s] = BIG(focus);
+  document.documentElement.style.setProperty('--big', b + 'vw');
+  cols.forEach(col => {
+    const on = col === target;
+    col.classList.toggle('big', on);
+    col.style.flexBasis = col.style.width = (on ? b : s) + 'vw';
+    col.querySelector('.inner').style.transform = on ? 'none' : `scaleX(${s / b})`;
+  });
 }
-function place() {
-  if (!cur) return;
-  if (mob()) { cur.after(player); return; }
-  if (player.parentNode !== side) side.appendChild(player);
-  // line the player up with the selected name, but keep it on screen
-  const sideTop = side.getBoundingClientRect().top + scrollY;
-  const barTop = cur.getBoundingClientRect().top + scrollY;
-  let top = barTop - sideTop;
-  const h = player.offsetHeight || 300, viewBottom = scrollY + innerHeight - 20;
-  if (barTop + h > viewBottom) top = Math.max(viewBottom - h - sideTop, barTop - sideTop - h + cur.offsetHeight);
-  player.style.top = Math.max(0, top) + 'px';
-}
-vid.addEventListener('loadedmetadata', place);
-vid.addEventListener('click', () => { vid.muted = !vid.muted; snd.textContent = vid.muted ? 'click video for sound' : 'click video to mute'; });
-addEventListener('resize', place);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+cols.forEach(col => {
+  col.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches && !col.classList.contains('big')) setBig(col); });
+  col.addEventListener('click', e => { if (!col.classList.contains('big')) { e.stopPropagation(); setBig(col); } }, true);
+});
+setBig(cols[0]);
+addEventListener('resize', () => { const c = document.querySelector('.col.big') || cols[0]; setBig(c, focused === c); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && focused) setBig(focused); });
+
+// play only what is on screen
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+  else v.pause();
+}), { threshold: 0.05 });
+document.querySelectorAll('video[data-src]').forEach(v => io.observe(v));
 </script>
 </body>
 </html>
