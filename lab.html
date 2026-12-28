@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>toro bravo · look lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="keywords" content="filmmaker, vfx artist, postproduccion, 3d artist, barcelona, toro bravo, atomico, film director, portfolio, multiformato, video experimental">
+<meta name="description" content="Toro Bravo, director & postproduction / vfx / 3d artist, Barcelona. ½ of Atómico!">
+<link rel="icon" href="assets/Ten-Gallon-Hat-icon.png">
+<link rel="preload" href="baby.glb" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;
+    font:12px/1.4 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  #vp{position:fixed;inset:26px 0 0 0}
+  #vp canvas{display:block;width:100%;height:100%;touch-action:none}
+  #loading{position:absolute;inset:0;display:grid;place-items:center;color:#999;pointer-events:none}
+
+  header{position:fixed;top:0;left:0;right:0;height:26px;background:#fff;border-bottom:1px solid #000;
+         display:flex;align-items:center;gap:2px;padding:0 6px;z-index:10;user-select:none}
+  .brand{font-weight:600;padding:0 8px 0 4px;white-space:nowrap}
+  .brand img{width:14px;height:14px;vertical-align:-3px;margin-right:6px;image-rendering:pixelated}
+  .m{position:relative}
+  .m > button, .m > a{all:unset;cursor:pointer;display:block;padding:3px 8px;border-radius:4px;white-space:nowrap}
+  .m > button:hover, .m > a:hover, .m.open > button{background:#000;color:#fff}
+  .tag{margin-left:auto;color:#777;padding-right:6px;white-space:nowrap}
+  .tag a{color:#000}
+  .dd{display:none;position:absolute;top:24px;left:0;min-width:210px;background:#fff;
+      border:1px solid #000;border-radius:6px;padding:4px}
+  .m.open .dd{display:block}
+  .dd a{display:flex;justify-content:space-between;gap:24px;padding:3px 8px;border-radius:3px;white-space:nowrap}
+  .dd a:hover{background:#000;color:#fff}
+  .dd .k{color:#888}
+  .dd a:hover .k{color:#ffffffb0}
+  .dd hr{border:0;border-top:1px solid #ddd;margin:4px 2px}
+  .dd p{margin:4px 8px;max-width:300px;white-space:normal}
+  .dd .ttl{color:#888;padding:2px 8px 4px;font-size:11px}
+  .lk label{display:flex;gap:8px;align-items:center;padding:3px 8px;border-radius:3px;cursor:pointer;white-space:nowrap}
+  .lk label:hover{background:#000;color:#fff}
+  .lk input{accent-color:#000;margin:0}
+  #lookmenu .dd{left:auto;right:0}
+  #vp{cursor:none}
+  #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  #data{position:absolute;left:12px;bottom:10px;margin:0;font:10px/1.5 'Courier Prime','Courier New',monospace;color:#000;pointer-events:none;white-space:pre;z-index:3}
+  #secret{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:50;display:none;background:#000;cursor:pointer}
+  @media (max-width:640px){ .tag{display:none} .dd{position:fixed;left:6px;right:6px;top:28px;min-width:0} }
+</style>
+</head>
+<body>
+<img src="https://cloud.umami.is/p/shm3B2D0T" style="display:none" width="1" height="1" alt="">
+<header>
+  <div class="brand"><img src="assets/Ten-Gallon-Hat-icon.png" alt="">toro bravo</div>
+  <div class="m"><a href="works.html">Works</a></div>
+  <div class="m" data-menu>
+    <button>About</button>
+    <div class="dd">
+      <div class="ttl">About</div>
+      <p>Mateo (b. 2002) is a film director based in Barcelona.</p>
+      <p>Also postproduction, vfx &amp; 3D artist, specialized in mixing multiformat, playing with artificially flawed imagery and pursuing beauty by pushing boundaries; experimenting with digital tools, 3D and post-production.</p>
+      <p>Making the impossible possible.</p>
+    </div>
+  </div>
+  <div class="m" data-menu>
+    <button>Contact</button>
+    <div class="dd">
+      <a href="https://www.instagram.com/toro.bm" target="_blank" rel="noopener">solo instagram <span class="k">@toro.bm</span></a>
+      <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">dupla instagram <span class="k">@_.atomico</span></a>
+      <a href="mailto:mbm.bravomir@gmail.com">mail <span class="k">mbm.bravomir@gmail.com</span></a>
+      <a href="https://soundcloud.com/toromekaniko/sets/on-the-fringe-of-the-spine" target="_blank" rel="noopener">toro mekaniko <span class="k">♬ soundcloud</span></a>
+      <hr>
+      <a href="#" id="secret-trigger">don't click here <span class="k">⚠</span></a>
+    </div>
+  </div>
+  <div class="m"><a href="https://attomico.github.io" target="_blank" rel="noopener">Atómico!</a></div>
+  <div class="m" data-menu id="lookmenu">
+    <button>Look</button>
+    <div class="dd lk">
+      <div class="ttl">Overlays</div>
+      <label><input type="checkbox" data-k="rig"> Gaze controller</label>
+      <label><input type="checkbox" data-k="trk"> Tracking markers</label>
+      <label><input type="checkbox" data-k="data"> Live data</label>
+      <label><input type="checkbox" data-k="wire"> Wireframe lens</label>
+      <hr><div class="ttl">Shading</div>
+      <label><input type="checkbox" data-k="cav"> Cavity</label>
+      <label><input type="checkbox" data-k="outl"> Outline</label>
+      <label><input type="checkbox" data-k="ao"> Ambient occlusion</label>
+      <label><input type="checkbox" data-k="xray"> X-ray</label>
+      <hr><div class="ttl">Material</div>
+      <label><input type="radio" name="mat" value="0"> Studio</label>
+      <label><input type="radio" name="mat" value="1"> Clay</label>
+      <label><input type="radio" name="mat" value="2"> Ceramic</label>
+      <label><input type="radio" name="mat" value="3"> Metal</label>
+    </div>
+  </div>
+  <div class="tag">director &amp; postproduction / vfx / 3d artist · ½ of <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">@_.atomico</a></div>
+</header>
+
+<main id="vp"><canvas id="overlay"></canvas><pre id="data"></pre><div id="loading">Loading…</div></main>
+
+<video id="secret" loop playsinline preload="none">
+  <source src="assets/50c87f59dbc90fef9dfe173914bee00a.mp4" type="video/mp4">
+</video>
+
+<script>
+  const menus=[...document.querySelectorAll('[data-menu]')];
+  menus.forEach(m=>m.querySelector('button').addEventListener('click',e=>{
+    e.stopPropagation(); const o=m.classList.contains('open') && Date.now()-(m._hov||0)>350;
+    menus.forEach(x=>x.classList.remove('open')); if(!o) m.classList.add('open');
+  }));
+  menus.forEach(m=>m.querySelector('button').addEventListener('mouseenter',()=>{
+    if(menus.some(x=>x.classList.contains('open')) && !m.classList.contains('open')){menus.forEach(x=>x.classList.remove('open'));m.classList.add('open');m._hov=Date.now();}
+  }));
+  document.addEventListener('click',e=>{ if(!e.target.closest('.dd')) menus.forEach(x=>x.classList.remove('open')); });
+  const sv=document.getElementById('secret');
+  function hideSecret(){ sv.pause(); sv.style.display='none'; }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){menus.forEach(x=>x.classList.remove('open')); hideSecret();} });
+  document.getElementById('secret-trigger').addEventListener('click',e=>{
+    e.preventDefault(); menus.forEach(x=>x.classList.remove('open'));
+    sv.style.display='block'; sv.play().catch(()=>{});
+  });
+  sv.addEventListener('click',hideSecret);
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
