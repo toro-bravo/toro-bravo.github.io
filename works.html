@@ -36,7 +36,9 @@
   .dd .ttl{color:#888;padding:2px 8px 4px;font-size:11px}
 
   :root{--cy:#ffffff;--ye:#ffc94d;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--big:60vw}
-  #cols{position:fixed;top:26px;left:0;right:0;bottom:0;display:flex}
+  #cols{position:fixed;top:26px;left:0;bottom:0;display:flex;width:max-content;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+  .col.focus{overflow:hidden}
+  .col.focus .chead{position:relative}
   .col{position:relative;flex:0 0 20vw;width:20vw;overflow:hidden;border-right:1px solid #000;
        transition:flex-basis .55s cubic-bezier(.7,0,.2,1), width .55s cubic-bezier(.7,0,.2,1)}
   .col:last-child{border-right:0}
@@ -53,10 +55,11 @@
        filter:grayscale(1) contrast(1.15);transition:filter .3s}
   .item:hover video{filter:none}
   .item{cursor:zoom-in}
-  .item.open{cursor:pointer}
+  .item.open{cursor:zoom-out}
+  a.watch{text-decoration:underline;cursor:pointer}
+  a.watch:hover{background:#000;color:var(--ye)}
   .item video{transition:height .55s cubic-bezier(.7,0,.2,1)}
-  .item.open video{aspect-ratio:auto;height:calc(100vh - 26px - var(--hh,40px) - var(--bh,60px));object-fit:contain;filter:none;background:#000}
-  .item.open[data-link]:hover .band{background:#000;color:var(--ye)}
+  .item.open video{aspect-ratio:auto;height:calc(100vh - 26px - var(--bh,60px));object-fit:contain;filter:none;background:#000}
   .foot{font-family:var(--mono);font-size:14px;padding:14px 10px 18px;text-align:center}
   @media (max-width:760px){
     :root{--big:76vw}
@@ -123,18 +126,19 @@ const pad = n => String(n).padStart(2, '0');
 const wrap = document.getElementById('cols');
 
 COLS.forEach((c, ci) => {
-  const its = WORKS.filter(w => c.cats.includes(w.cat));
+  const its = WORKS.filter(w => c.cats.includes(w.cat) && w.video);
   const col = document.createElement('section'); col.className = 'col';
   const inner = document.createElement('div'); inner.className = 'inner';
   inner.innerHTML = `<div class="band chead"><span class="tab">[${pad(ci + 1)}]</span>${esc(c.name.toUpperCase())}<br><i>${its.length} projects</i></div>`;
   its.forEach((w, i) => {
     const it = document.createElement('article'); it.className = 'item';
     if (w.link) it.dataset.link = w.link;
-    it.innerHTML = `<div class="band"><i class="tab">${esc(w.type)}:</i>${esc(w.title)}<span class="cr">${esc(w.credit)}${w.link ? ' [watch]' : ''}</span></div>` +
+    it.innerHTML = `<div class="band"><i class="tab">${esc(w.type)}:</i>${esc(w.title)}<span class="cr">${esc(w.credit)}${w.link ? ` <a class="watch" href="${esc(w.link)}" target="${w.link.startsWith('http') ? '_blank' : '_self'}" rel="noopener">[watch]</a>` : ''}</span></div>` +
       (w.video ? `<video muted loop playsinline preload="metadata" data-src="${esc(w.video)}"></video>` : '');
-    it.addEventListener('click', () => {
-      if (!it.classList.contains('open')) { openItem(col, it); return; }   // 1st click: expand
-      if (w.link) window.open(w.link, w.link.startsWith('http') ? '_blank' : '_self', 'noopener');  // 2nd: link
+    it.addEventListener('click', e => {
+      if (e.target.closest('a.watch')) return;                 // [watch] opens the link
+      if (it.classList.contains('open')) closeItem(col);       // click again: back to where it was
+      else openItem(col, it);                                  // click: expand
     });
     inner.appendChild(it);
   });
@@ -144,28 +148,37 @@ COLS.forEach((c, ci) => {
 
 const cols = [...document.querySelectorAll('.col')];
 const mobQ = () => matchMedia('(max-width:760px)').matches;
-const BIG = (focus) => focus ? (mobQ() ? [90, 5] : [90, 5]) : (mobQ() ? [76, 12] : [60, 20]);
+const BIG = (focus) => focus ? (mobQ() ? [100, 12] : [100, 20]) : (mobQ() ? [76, 12] : [60, 20]);
 let focused = null;
+let savedTop = 0;
 function openItem(col, it) {
   document.querySelectorAll('.item.open').forEach(x => x.classList.remove('open'));
+  savedTop = col.scrollTop;
   it.classList.add('open'); focused = col;
-  const head = col.querySelector('.chead'), band = it.querySelector('.band');
-  col.style.setProperty('--hh', head.offsetHeight + 'px');
-  col.style.setProperty('--bh', band.offsetHeight + 'px');
+  col.style.setProperty('--bh', it.querySelector('.band').offsetHeight + 'px');
   setBig(col, true);
   const v = it.querySelector('video'); if (v) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
-  setTimeout(() => col.scrollTo({ top: it.offsetTop - head.offsetHeight, behavior: 'smooth' }), 560);
+  col.scrollTo({ top: it.offsetTop, behavior: 'smooth' });
+}
+function closeItem(col) {
+  setBig(col);
+  setTimeout(() => col.scrollTo({ top: savedTop, behavior: 'smooth' }), 620);   // after the video has shrunk back
 }
 function setBig(target, focus = false) {
   if (!focus) { document.querySelectorAll('.item.open').forEach(x => x.classList.remove('open')); focused = null; }
   const [b, s] = BIG(focus);
   document.documentElement.style.setProperty('--big', b + 'vw');
+  let shift = 0, before = true;
   cols.forEach(col => {
     const on = col === target;
     col.classList.toggle('big', on);
+    col.classList.toggle('focus', on && focus);
     col.style.flexBasis = col.style.width = (on ? b : s) + 'vw';
     col.querySelector('.inner').style.transform = on ? 'none' : `scaleX(${s / b})`;
+    if (on) before = false; else if (before) shift += s;
   });
+  // expanded: push the other columns out of the screen
+  wrap.style.transform = focus ? `translateX(${-shift}vw)` : 'none';
 }
 cols.forEach(col => {
   col.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches && !col.classList.contains('big')) setBig(col); });
@@ -173,7 +186,7 @@ cols.forEach(col => {
 });
 setBig(cols[0]);
 addEventListener('resize', () => { const c = document.querySelector('.col.big') || cols[0]; setBig(c, focused === c); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && focused) setBig(focused); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && focused) closeItem(focused); });
 
 // play only what is on screen
 const io = new IntersectionObserver(es => es.forEach(e => {
