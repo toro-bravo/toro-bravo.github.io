@@ -10,7 +10,7 @@
 <link rel="preload" href="baby.glb" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#fff;color:#000;overflow:hidden;
@@ -39,11 +39,26 @@
   .dd hr{border:0;border-top:1px solid #ddd;margin:4px 2px}
   .dd p{margin:4px 8px;max-width:300px;white-space:normal}
   .dd .ttl{color:#888;padding:2px 8px 4px;font-size:11px}
+  .lk label{display:flex;gap:8px;align-items:center;padding:3px 8px;border-radius:3px;cursor:pointer;white-space:nowrap}
+  .lk label:hover{background:#000;color:#fff}
+  .lk input{accent-color:#000;margin:0}
+  #lookmenu .dd{left:auto;right:0}
+  #vp{cursor:none}
+  #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  #data{position:absolute;left:12px;bottom:10px;margin:0;font:10px/1.5 'Courier Prime','Courier New',monospace;color:#000;pointer-events:none;white-space:pre;z-index:3}
   #secret{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:50;display:none;background:#000;cursor:pointer}
   @media (max-width:640px){ .tag{display:none} .dd{position:fixed;left:6px;right:6px;top:28px;min-width:0} }
+
+  /* blur + sharpen on type, like the 3D head */
+  header, .dd, #data, #overlay{filter:url(#crunch)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crunch" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="b1"/>
+  <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="b3"/>
+  <feComposite in="b1" in2="b3" operator="arithmetic" k1="0" k2="3.6" k3="-2.6" k4="0"/>
+</filter></svg>
 <img src="https://cloud.umami.is/p/shm3B2D0T" style="display:none" width="1" height="1" alt="">
 <header>
   <div class="brand"><img src="assets/Ten-Gallon-Hat-icon.png" alt="">toro bravo</div>
@@ -72,7 +87,7 @@
   <div class="tag">director &amp; postproduction / vfx / 3d artist · ½ of <a href="https://www.instagram.com/_.atomico" target="_blank" rel="noopener">@_.atomico</a></div>
 </header>
 
-<main id="vp"><div id="loading">Loading…</div></main>
+<main id="vp"><canvas id="overlay"></canvas><pre id="data"></pre><div id="loading">Loading…</div></main>
 
 <video id="secret" loop playsinline preload="none">
   <source src="assets/50c87f59dbc90fef9dfe173914bee00a.mp4" type="video/mp4">
@@ -104,166 +119,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module">
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-
-const vp = document.getElementById('vp');
-const loadingEl = document.getElementById('loading');
-
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-} catch (e) { loadingEl.textContent = 'WebGL not available'; throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x000000, 0);
-vp.prepend(renderer.domElement);
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 500);
-
-/* Blender "Solid" look: studio lights fixed to the view, light grey base */
-const solid = new THREE.ShaderMaterial({
-  side: THREE.DoubleSide,
-  uniforms: { base: { value: new THREE.Color(0.80, 0.80, 0.80) } },
-  vertexShader: `
-    varying vec3 vN; varying vec3 vV;
-    void main(){
-      vec4 mv = modelViewMatrix * vec4(position,1.0);
-      vN = normalize(normalMatrix * normal); vV = -mv.xyz;
-      gl_Position = projectionMatrix * mv;
-    }`,
-  fragmentShader: `
-    uniform vec3 base; varying vec3 vN; varying vec3 vV;
-    void main(){
-      vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n;
-      vec3 v = normalize(vV);
-      vec3 L1 = normalize(vec3(-0.45, 0.70, 0.55));
-      vec3 L2 = normalize(vec3( 0.75, 0.10, 0.45));
-      vec3 L3 = normalize(vec3( 0.05,-0.90, 0.30));
-      float d1 = max(dot(n,L1),0.0), d2 = max(dot(n,L2),0.0), d3 = max(dot(n,L3),0.0);
-      float hemi = 0.5 + 0.5*n.y;
-      vec3 c = base * (0.16 + 0.20*hemi + 0.66*d1 + 0.24*d2 + 0.10*d3);
-      vec3 h = normalize(L1 + v);
-      c += 0.10 * pow(max(dot(n,h),0.0), 28.0);
-      c += 0.05 * pow(1.0 - max(dot(n,v),0.0), 3.0);
-      gl_FragColor = vec4(c, 1.0);
-    }`
-});
-
-
-const rig = new THREE.Group(); scene.add(rig);   // head pivot
-let eyes = [], center = new THREE.Vector3(), size = new THREE.Vector3(), eyeMid = new THREE.Vector3();
-let ready = false, frontX = 0;
-
-const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
-new GLTFLoader().setDRACOLoader(draco).load('baby.glb', (g) => {
-  const root = g.scene;
-  let tris = 0;
-  root.traverse(o => { if (o.isMesh) { o.material = solid; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; } });
-  const box = new THREE.Box3().setFromObject(root);
-  box.getCenter(center); box.getSize(size); frontX = box.max.x;
-
-  // pivot near the neck so head moves like a mounted animatronic
-  const pivot = new THREE.Vector3(center.x, box.min.y + size.y * 0.25, center.z);
-  rig.position.copy(pivot);
-  root.position.sub(pivot);
-  rig.add(root);
-
-  eyes = ['EYE L', 'EYE R'].map(n => root.getObjectByName(n.replace(' ', '_')) || root.getObjectByName(n)).filter(Boolean);
-  eyes.forEach(e => {
-    e.userData.rest = e.quaternion.clone();
-    e.userData.fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(e.quaternion); // pupil axis, parent space
-  });
-  eyeMid.set(0, 0, 0); eyes.forEach(e => eyeMid.add(e.position)); eyeMid.multiplyScalar(1 / Math.max(eyes.length, 1));
-
-    loadingEl.remove();
-  ready = true; resize();
-}, undefined, (err) => { loadingEl.textContent = 'Could not load model'; console.error(err); });
-
-/* framing: face points +X; screen right = -Z */
-const camElev = THREE.MathUtils.degToRad(1);
-function resize() {
-  const w = vp.clientWidth, h = vp.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  if (ready) {
-    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    // landscape: show ~78% of head height (top of skull & chin cropped); portrait: head ~ full width
-    const dH = (size.y * 0.78 / 2) / t;
-    const dW = (size.z * 0.92 / 2) / (t * camera.aspect);
-    let d = Math.max(dH, dW) + size.x * 0.12;
-    if (camera.aspect < 0.8) d = (size.z * 0.6 / 2) / (t * camera.aspect) + (frontX - center.x); // portrait: face edge to edge
-    const look = new THREE.Vector3(center.x, camera.aspect < 0.8 ? center.y + size.y * 0.06 : eyeMid.y - size.y * 0.08, center.z); // between eyes and mouth
-    camera.position.set(look.x + d * Math.cos(camElev), look.y + d * Math.sin(camElev), look.z);
-    camera.lookAt(look);
-    camera.near = d * 0.05; camera.far = d * 20;
-  }
-  camera.updateProjectionMatrix();
-}
-addEventListener('resize', resize); new ResizeObserver(resize).observe(vp);
-
-/* pointer → look target (normalized -1..1, y up) */
-const ptr = new THREE.Vector2(0, 0), look = new THREE.Vector2(0, 0);
-let lastMove = -1e9;
-function onPtr(x, y) {
-  const r = vp.getBoundingClientRect();
-  ptr.set(((x - r.left) / r.width) * 2 - 1, -(((y - r.top) / r.height) * 2 - 1));
-  ptr.clampScalar(-1.6, 1.6);
-  lastMove = performance.now();
-}
-addEventListener('pointermove', e => onPtr(e.clientX, e.clientY), { passive: true });
-addEventListener('pointerdown', e => onPtr(e.clientX, e.clientY), { passive: true });
-addEventListener('touchmove', e => { const t = e.touches[0]; if (t) onPtr(t.clientX, t.clientY); }, { passive: true });
-window.__look = (x, y) => { ptr.set(x, y); lastMove = performance.now(); };
-
-// idle wandering (and default on touch screens)
-const wander = new THREE.Vector2(); let nextWander = 0;
-// servo twitches
-const twitch = new THREE.Vector2(); let twitchUntil = 0, nextTwitch = 2000;
-
-const MAX_YAW = THREE.MathUtils.degToRad(34), MAX_PITCH = THREE.MathUtils.degToRad(24);
-const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), F = new THREE.Vector3(1, 0, 0);
-let prev = performance.now();
-
-function frame(now) {
-  const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
-  if (ready) {
-    let tx = ptr.x, ty = ptr.y;
-    if (now - lastMove > 4000) {
-      if (now > nextWander) { wander.set((Math.random() * 2 - 1) * 0.9, (Math.random() * 2 - 1) * 0.6); nextWander = now + 1200 + Math.random() * 2200; }
-      tx = wander.x; ty = wander.y;
-    }
-    if (now > nextTwitch) { twitch.set((Math.random() - .5) * 0.14, (Math.random() - .5) * 0.10); twitchUntil = now + 120 + Math.random() * 120; nextTwitch = now + 1800 + Math.random() * 4200; }
-    if (now < twitchUntil) { tx += twitch.x; ty += twitch.y; }
-
-    // eyes: fast & snappy, slightly stepped like a servo
-    const k = 1 - Math.exp(-dt * 16);
-    look.x += (tx - look.x) * k; look.y += (ty - look.y) * k;
-    const hum = Math.sin(now * 0.09) * 0.0025;
-
-    // head: slow, small, lagging
-    const hk = 1 - Math.exp(-dt * 2.2);
-    rig.rotation.y += (THREE.MathUtils.clamp(look.x, -1, 1) * 0.10 - rig.rotation.y) * hk;  // turn toward cursor
-    rig.rotation.z += (THREE.MathUtils.clamp(look.y, -1, 1) * 0.06 - rig.rotation.z) * hk;   // nod up/down
-    rig.rotation.x = Math.sin(now * 0.0007) * 0.012;                                         // idle sway
-
-    const yaw = THREE.MathUtils.clamp(look.x, -1.2, 1.2) * MAX_YAW + hum;
-    const pitch = THREE.MathUtils.clamp(look.y, -1.2, 1.2) * MAX_PITCH;
-    // target point in head space: forward +X, right = -Z, up = +Y, converging a few units ahead
-    const dist = size.x * 0.9;
-    const target = new THREE.Vector3(eyeMid.x + dist, eyeMid.y + Math.tan(pitch) * dist, eyeMid.z - Math.tan(yaw) * dist);
-    eyes.forEach(e => {
-      tmpV.copy(target).sub(e.position).normalize();
-      tmpQ.setFromUnitVectors(e.userData.fwd, tmpV);
-      e.quaternion.copy(tmpQ).multiply(e.userData.rest);
-    });
-  }
-  renderer.render(scene, camera);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-</script>
+<script type="module" src="head.js"></script>
 </body>
 </html>
