@@ -48,9 +48,17 @@
   #data{position:absolute;left:12px;bottom:10px;margin:0;font:10px/1.5 'Courier Prime','Courier New',monospace;color:#000;pointer-events:none;white-space:pre;z-index:3}
   #secret{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:50;display:none;background:#000;cursor:pointer}
   @media (max-width:640px){ .tag{display:none} .dd{position:fixed;left:6px;right:6px;top:28px;min-width:0} }
+
+  /* blur + sharpen on type, like the 3D head */
+  header, .dd, #data, #overlay{filter:url(#crunch)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="crunch" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+  <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="b1"/>
+  <feGaussianBlur in="SourceGraphic" stdDeviation="1.8" result="b3"/>
+  <feComposite in="b1" in2="b3" operator="arithmetic" k1="0" k2="3.6" k3="-2.6" k4="0"/>
+</filter></svg>
 <img src="https://cloud.umami.is/p/shm3B2D0T" style="display:none" width="1" height="1" alt="">
 <header>
   <div class="brand"><img src="assets/Ten-Gallon-Hat-icon.png" alt="">toro bravo</div>
@@ -89,6 +97,7 @@
       <label><input type="checkbox" data-k="outl"> Outline</label>
       <label><input type="checkbox" data-k="ao"> Ambient occlusion</label>
       <label><input type="checkbox" data-k="xray"> X-ray</label>
+      <label><input type="checkbox" data-k="crunch"> Blur + sharpen</label>
       <hr><div class="ttl">Material</div>
       <label><input type="radio" name="mat" value="0"> Studio</label>
       <label><input type="radio" name="mat" value="1"> Clay</label>
@@ -131,6 +140,6 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="lab.js"></script>
+<script type="module" src="head.js"></script>
 </body>
 </html>
